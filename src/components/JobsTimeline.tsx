@@ -21,16 +21,32 @@ type JobExperienceProps = {
 const jobExperiences: JobExperienceProps[] = [
   {
     id: "1",
+    job_title: "Director of Tech",
+    company: "Gym Member Machine",
+    description:
+      "I now lead the technical direction of the company, aligning product decisions with operations and building systems that scale across teams.",
+    from: new Date("2026-05-01"),
+    to: "NOW",
+    tags: [
+      "Leadership",
+      "AI Automation",
+      "Systems Design",
+      "Product Strategy",
+      "Cloudflare",
+    ],
+  },
+  {
+    id: "2",
     job_title: "Operations Specialist",
     company: "Gym Member Machine",
     description:
       "I'm now deeply involved in crucial company projects, collaborating closely with other departments. My focus has broadened from solely building automations to also critically evaluating the strategic value and implementation feasibility of departmental requests.",
     from: new Date("2025-02-01"),
-    to: "NOW",
+    to: new Date("2026-05-01"),
     tags: ["Python", "Make", "Zapier", "N8N", "ClickUp", "Cloudflare"],
   },
   {
-    id: "2",
+    id: "3",
     job_title: "Automation Specialist",
     company: "Gym Member Machine",
     description:
@@ -48,7 +64,7 @@ const jobExperiences: JobExperienceProps[] = [
     ],
   },
   {
-    id: "3",
+    id: "4",
     job_title: "Full Stack Web Developer",
     company: "Ingeniust",
     description:
@@ -67,7 +83,7 @@ const jobExperiences: JobExperienceProps[] = [
     ],
   },
   {
-    id: "4",
+    id: "5",
     job_title: "Full Stack Developer",
     company: "Chase B Snow Consulting",
     description:
@@ -94,62 +110,88 @@ const formatJobDate = (date: Date | "NOW"): string => {
   });
 };
 
+type JobExperienceGroup = {
+  company: string;
+  jobs: JobExperienceProps[];
+};
+
+const getExperienceGroups = (
+  jobs: JobExperienceProps[],
+): JobExperienceGroup[] => {
+  return jobs.reduce<JobExperienceGroup[]>((groups, job) => {
+    const currentGroup = groups[groups.length - 1];
+
+    if (currentGroup?.company === job.company) {
+      currentGroup.jobs.push(job);
+      return groups;
+    }
+
+    groups.push({ company: job.company, jobs: [job] });
+    return groups;
+  }, []);
+};
+
 const JobExperience = ({
   job_title,
-  company,
   description,
   from,
   to,
   tags,
-  isLast, // Add this prop
-}: JobExperienceProps & { id: string; isLast: boolean }) => {
+}: JobExperienceProps) => {
   return (
-    <div className="job-item opacity-0 translate-y-12 right-3 flex lg:flex-row gap-8 relative">
-      {/* TIMELINE COLUMN */}
-      <div className="flex flex-col items-center w-8 shrink-0 relative top-15">
-        {/* THE DOT - Using fixed dimensions instead of padding for better alignment */}
-        <div className="bg-secondary h-4 w-4 rounded-full z-10 shrink-0"></div>
-
-        {/* THE LINE - Starts from the dot and goes to the bottom of the container */}
-        {!isLast && (
-          <div className="absolute bg-secondary w-1 z-0 top-0 bottom-0"></div>
-        )}
+    <div className="grid gap-6 border-t border-terciary/40 py-7 first:border-t-0 first:pt-0 last:pb-0 lg:grid-cols-[minmax(220px,0.7fr)_minmax(0,1.5fr)] lg:gap-10">
+      <div className="min-w-0">
+        <h2 className="mb-3 text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
+          {job_title}
+        </h2>
+        <span className="text-sm font-light text-foreground/55">
+          {formatJobDate(from)} - {formatJobDate(to)}
+        </span>
       </div>
 
-      <div className="flex py-12">
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Header Info */}
-          <div className="flex-1">
-            <h2 className="text-2xl mb-4 md:text-4xl font-medium text-foreground tracking-tight">
-              {job_title}
-            </h2>
-            <h3 className="text-xl font-semibold text-foreground/70 mb-4">
-              {company}
-            </h3>
-            <span className="font-light text-sm text-foreground/60">
-              {formatJobDate(from)} - {formatJobDate(to)}
-            </span>
-          </div>
-
-          {/* Description and Tags */}
-          <div className="flex flex-col flex-2 gap-6">
-            <p className="font-normal text-lg leading-relaxed text-foreground text-justify">
-              {description}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {tags?.map((tag) => (
-                <Badge key={tag}>{tag}</Badge>
-              ))}
-            </div>
-          </div>
+      <div className="flex min-w-0 flex-col gap-5">
+        <p className="max-w-4xl text-base font-normal leading-7 text-foreground/85 md:text-lg">
+          {description}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {tags?.map((tag) => (
+            <Badge key={tag}>{tag}</Badge>
+          ))}
         </div>
       </div>
     </div>
   );
 };
 
+const ExperienceGroup = ({ group }: { group: JobExperienceGroup }) => {
+  return (
+    <article className="job-item surface-glass rounded-3xl p-6 opacity-0 translate-y-12 md:p-8">
+      <header className="mb-8 flex flex-col gap-3 border-b border-terciary/40 pb-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.28em] text-indigo-300/80">
+            Company
+          </p>
+          <h3 className="text-2xl font-semibold text-foreground md:text-3xl">
+            {group.company}
+          </h3>
+        </div>
+        <span className="w-fit rounded-full border border-terciary/60 px-3 py-1 text-xs uppercase tracking-[0.18em] text-foreground/60">
+          {group.jobs.length} {group.jobs.length === 1 ? "role" : "roles"}
+        </span>
+      </header>
+
+      <div>
+        {group.jobs.map((job) => (
+          <JobExperience key={job.id} {...job} />
+        ))}
+      </div>
+    </article>
+  );
+};
+
 export const JobsExperience = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const experienceGroups = getExperienceGroups(jobExperiences);
 
   useGSAP(
     () => {
@@ -173,19 +215,17 @@ export const JobsExperience = () => {
   );
 
   return (
-    <section ref={containerRef} className="py-24 min-h-screen">
+    <section
+      ref={containerRef}
+      className="content-gradient-panel mt-20 min-h-screen rounded-4xl px-4 py-16 md:px-8 md:py-20"
+    >
       <header className="mb-24">
         <SectionLabel>Work Experience</SectionLabel>
       </header>
 
-      <div className="flex flex-col">
-        {jobExperiences.map((job, i) => (
-          <JobExperience
-            key={`job-${i}`}
-            {...job}
-            id={(i + 1).toString().padStart(2, "0")}
-            isLast={i === jobExperiences.length - 1} // Logic to detect last element
-          />
+      <div className="space-y-6">
+        {experienceGroups.map((group) => (
+          <ExperienceGroup key={group.company} group={group} />
         ))}
       </div>
     </section>

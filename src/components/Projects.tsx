@@ -7,7 +7,7 @@ import "swiper/css";
 
 const Projects = ({ projects }: { projects: CardProps[] }) => {
   return (
-    <>
+    <section className="content-gradient-panel mt-16 rounded-4xl px-4 py-10 md:mt-24 md:px-8 md:py-14">
       <SectionLabel>Latest Projects</SectionLabel>
       <Swiper
         modules={[Autoplay]}
@@ -38,7 +38,7 @@ const Projects = ({ projects }: { projects: CardProps[] }) => {
           </SwiperSlide>
         ))}
       </Swiper>
-    </>
+    </section>
   );
 };
 
