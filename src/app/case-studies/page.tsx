@@ -1,5 +1,19 @@
 import SectionLabel from "@/components/SectionLabel";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Case Studies | Pedro Uzcátegui",
+  description:
+    "Case studies on AI and automation systems built by Pedro Uzcátegui.",
+  alternates: {
+    canonical: "https://pedrouzcategui.com/case-studies",
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 export default function CaseStudiesPage() {
   return (

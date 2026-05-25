@@ -16,6 +16,28 @@ export const metadata = {
   alternates: {
     canonical: "https://pedrouzcategui.com/blog",
   },
+  openGraph: {
+    title: "Blog | Pedro Uzcátegui",
+    description:
+      "Read my latest articles on software development, A.I, and life in general.",
+    url: "https://pedrouzcategui.com/blog",
+    type: "website",
+    images: [
+      {
+        url: "https://pedrouzcategui.com/og-home.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Pedro Uzcátegui Blog",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog | Pedro Uzcátegui",
+    description:
+      "Read my latest articles on software development, A.I, and life in general.",
+    images: ["https://pedrouzcategui.com/og-home.jpg"],
+  },
 };
 
 export default async function BlogPage() {
@@ -38,7 +60,7 @@ export default async function BlogPage() {
             metadata: PostMetadata;
           }) => {
             return <BlogPost {...metadata} key={metadata.id} />;
-          }
+          },
         )}
       </div>
     </>

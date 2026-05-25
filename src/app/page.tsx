@@ -26,6 +26,13 @@ export const metadata = {
     ],
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pedro Uzcátegui",
+    description:
+      "Pedro Uzcátegui is a software engineer focused on A.I and open source applications",
+    images: ["https://pedrouzcategui.com/og-home.jpg"],
+  },
 };
 
 const App = async () => {

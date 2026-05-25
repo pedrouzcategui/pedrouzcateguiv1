@@ -7,6 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/admin", "/api"], // Protect your private folders and API routes
     },
+    host: "https://pedrouzcategui.com",
     sitemap: "https://pedrouzcategui.com/sitemap.xml",
   };
 }

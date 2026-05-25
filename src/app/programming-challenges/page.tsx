@@ -8,6 +8,28 @@ export const metadata = {
   alternates: {
     canonical: "https://pedrouzcategui.com/programming-challenges",
   },
+  openGraph: {
+    title: "Programming Challenges | Pedro Uzcátegui",
+    description:
+      "LeetCode-style programming challenges with solutions and explanations.",
+    url: "https://pedrouzcategui.com/programming-challenges",
+    type: "website",
+    images: [
+      {
+        url: "https://pedrouzcategui.com/og-home.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Programming challenges by Pedro Uzcátegui",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Programming Challenges | Pedro Uzcátegui",
+    description:
+      "LeetCode-style programming challenges with solutions and explanations.",
+    images: ["https://pedrouzcategui.com/og-home.jpg"],
+  },
 };
 
 export default async function ProgrammingChallengesPage() {

@@ -2,6 +2,8 @@ import { MetadataRoute } from "next";
 import { promises as fs } from "fs";
 import path from "path";
 import { getProgrammingChallenges } from "@/lib/programming-challenges";
+import { getProjects } from "@/lib/projects.plugin";
+import { workflows } from "@/app/n8n/workflows";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://pedrouzcategui.com";
@@ -28,6 +30,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes: MetadataRoute.Sitemap = [
     "",
     "/blog",
+    "/projects",
+    "/n8n",
     "/programming-challenges",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
@@ -50,5 +54,41 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("Could not read programming challenges for sitemap", error);
   }
 
-  return [...routes, ...blogPosts, ...programmingChallenges];
+  // 4. Projects
+  let projectRoutes: MetadataRoute.Sitemap = [];
+  try {
+    const projects = await getProjects();
+    projectRoutes = (projects ?? [])
+      .filter((project: any) => project?.metadata)
+      .map((project: any) => {
+        const slug = project.metadata.slug ?? project.metadata.id;
+        if (!slug) return null;
+
+        return {
+          url: `${baseUrl}/projects/${slug}`,
+          lastModified: new Date(),
+          changeFrequency: "monthly" as const,
+          priority: 0.8,
+        };
+      })
+      .filter(Boolean) as MetadataRoute.Sitemap;
+  } catch (error) {
+    console.error("Could not read projects for sitemap", error);
+  }
+
+  // 5. n8n templates
+  const n8nRoutes: MetadataRoute.Sitemap = workflows.map((workflow) => ({
+    url: `${baseUrl}/n8n/${workflow.id}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
+  }));
+
+  return [
+    ...routes,
+    ...blogPosts,
+    ...programmingChallenges,
+    ...projectRoutes,
+    ...n8nRoutes,
+  ];
 }

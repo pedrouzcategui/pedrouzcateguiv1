@@ -15,6 +15,26 @@ export const metadata = {
   title: "Projects | Pedro Uzcátegui",
   description: "Showcase of projects.",
   alternates: { canonical: "https://pedrouzcategui.com/projects" },
+  openGraph: {
+    title: "Projects | Pedro Uzcátegui",
+    description: "Showcase of projects.",
+    url: "https://pedrouzcategui.com/projects",
+    type: "website",
+    images: [
+      {
+        url: "https://pedrouzcategui.com/og-home.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Pedro Uzcátegui Projects",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Projects | Pedro Uzcátegui",
+    description: "Showcase of projects.",
+    images: ["https://pedrouzcategui.com/og-home.jpg"],
+  },
 };
 
 export default async function ProjectsPage() {

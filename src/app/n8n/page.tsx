@@ -6,6 +6,26 @@ export const metadata = {
   title: "n8n Templates | Pedro Uzcátegui",
   description: "Curated n8n workflow templates and automations.",
   alternates: { canonical: "https://pedrouzcategui.com/n8n" },
+  openGraph: {
+    title: "n8n Templates | Pedro Uzcátegui",
+    description: "Curated n8n workflow templates and automations.",
+    url: "https://pedrouzcategui.com/n8n",
+    type: "website",
+    images: [
+      {
+        url: "https://pedrouzcategui.com/og-home.jpg",
+        width: 1200,
+        height: 630,
+        alt: "n8n templates by Pedro Uzcátegui",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "n8n Templates | Pedro Uzcátegui",
+    description: "Curated n8n workflow templates and automations.",
+    images: ["https://pedrouzcategui.com/og-home.jpg"],
+  },
 };
 
 export default function N8NTemplatesPage() {
