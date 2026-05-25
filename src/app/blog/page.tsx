@@ -49,8 +49,8 @@ export default async function BlogPage() {
         <h1 className="text-4xl font-medium mb-6 tracking-tight">Blog</h1>
       </header>
 
-      {/* Blog Post List */}
-      <div className="space-y-6">
+      {/* Blog Post Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {postsx.map(
           ({
             default: _,

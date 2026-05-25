@@ -17,9 +17,11 @@ export const metadata: Metadata = {
 
 export default function CaseStudiesPage() {
   return (
-    <div className="w-[95%] mx-auto py-8">
-      <SectionLabel>Case Studies</SectionLabel>
-      <CaseStudy />
+    <div className="page-ambient min-h-screen font-sans text-secondary">
+      <div className="w-[95%] mx-auto pt-32 pb-24">
+        <SectionLabel>Case Studies</SectionLabel>
+        <CaseStudy />
+      </div>
     </div>
   );
 }
