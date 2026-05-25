@@ -15,7 +15,6 @@ import {
   YoutubeIcon,
 } from "lucide-react";
 import Link from "next/link";
-import Announcement from "./Announcement";
 import {
   Dispatch,
   SetStateAction,
@@ -166,14 +165,10 @@ const Navbar = () => {
 
   return (
     /* The 'relative' wrapper ensures the space is reserved in the layout */
-    <header className="relative h-[120px] w-full">
-      <nav className="fixed top-0 left-0 z-50 bg-primary w-full border-b border-terciary text-secondary">
-        <Announcement>
-          My new <b>FREE</b> n8n course is coming!
-        </Announcement>
-
-        <div className="w-[95%] mx-auto py-6 flex justify-between items-center">
-          <Link href={"/"} className="font-bold">
+    <header className="w-full">
+      <nav className="fixed top-0 left-0 z-50 w-full text-secondary">
+        <div className="w-[95%] mx-auto mt-4 py-4 px-5 rounded-2xl surface-glass flex justify-between items-center">
+          <Link href={"/"} className="font-bold tracking-wide">
             Pedro Uzcátegui
           </Link>
 
@@ -188,15 +183,18 @@ const Navbar = () => {
           </div>
 
           {/* Mobile Toggle Button */}
-          <button className="md:hidden p-2" onClick={() => setIsOpen(!isOpen)}>
+          <button
+            className="md:hidden p-2 rounded-lg border border-terciary/50"
+            onClick={() => setIsOpen(!isOpen)}
+          >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
 
         {/* Mobile Dropdown Menu */}
         {isOpen && (
-          <div className="md:hidden absolute left-0 right-0 top-full z-40 bg-primary border-t border-terciary shadow-lg">
-            <div className="p-4 flex flex-col gap-4 max-h-[calc(100vh-120px)] overflow-y-auto">
+          <div className="md:hidden absolute left-[2.5%] right-[2.5%] top-[92px] z-40 rounded-2xl surface-glass border border-terciary/50 shadow-2xl">
+            <div className="p-4 flex flex-col gap-4 max-h-[calc(100vh-140px)] overflow-y-auto">
               <MenuItems isMobile setIsOpen={setIsOpen} />
               <ThemeToggle
                 theme={theme}
@@ -404,7 +402,7 @@ const ThemeToggle = ({ theme, onToggle, label }: ThemeToggleProps) => {
       role="switch"
       aria-checked={theme === "dark"}
       className={clsx(
-        "inline-flex w-full md:w-auto items-center rounded-full border border-terciary p-1 text-sm transition-colors",
+        "inline-flex w-full md:w-auto items-center rounded-full border border-terciary/60 bg-primary/40 p-1 text-sm transition-colors",
         "hover:bg-terciary/20",
       )}
       disabled={!theme}

@@ -126,7 +126,7 @@ export default function RootLayout({
         />
         <GoogleTagManager gtmId="GTM-N9GLCL26" />
       </head>
-      <body className={`${spaceGrotesk.className} `}>
+      <body className={`${spaceGrotesk.className} antialiased`}>
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-N9GLCL26"
@@ -135,8 +135,10 @@ export default function RootLayout({
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
-        <Navbar />
-        <div className="min-h-screen h-full bg-primary">{children}</div>
+        <div className="site-shell min-h-screen h-full bg-primary">
+          <Navbar />
+          {children}
+        </div>
         <Footer />
       </body>
     </html>

@@ -50,11 +50,13 @@ const App = async () => {
   return (
     // <SmoothScrollProvider>
     // <div id="smooth-content">
-    <div className="w-[95%] mx-auto">
+    <div>
       <Hero />
-      <Projects projects={projects} />
-      {/* <About /> */}
-      <JobsExperience />
+      <div className="w-[95%] mx-auto">
+        <Projects projects={projects} />
+        {/* <About /> */}
+        <JobsExperience />
+      </div>
     </div>
     // </div>
     // </SmoothScrollProvider>
