@@ -59,13 +59,13 @@ const RESOURCES_ITEMS: MenuItem[] = [
 ];
 
 const NAV_ITEMS: NavItem[] = [
-  {
-    type: "link",
-    item: {
-      content: "Blog",
-      link: "/blog",
-    },
-  },
+  // {
+  //   type: "link",
+  //   item: {
+  //     content: "Blog",
+  //     link: "/blog",
+  //   },
+  // },
   {
     type: "link",
     item: {
@@ -73,11 +73,11 @@ const NAV_ITEMS: NavItem[] = [
       link: "/projects",
     },
   },
-  {
-    type: "dropdown",
-    label: "Resources",
-    items: RESOURCES_ITEMS,
-  },
+  // {
+  //   type: "dropdown",
+  //   label: "Resources",
+  //   items: RESOURCES_ITEMS,
+  // },
   {
     type: "link",
     item: {
@@ -97,16 +97,16 @@ const NAV_ITEMS: NavItem[] = [
       external: true,
     },
   },
-  {
-    type: "link",
-    item: {
-      link: "https://www.youtube.com/@curiousvirtuosity",
-      Icon: YoutubeIcon,
-      content: "YouTube",
-      is_button: true,
-      external: true,
-    },
-  },
+  // {
+  //   type: "link",
+  //   item: {
+  //     link: "https://www.youtube.com/@curiousvirtuosity",
+  //     Icon: YoutubeIcon,
+  //     content: "YouTube",
+  //     is_button: true,
+  //     external: true,
+  //   },
+  // },
   {
     type: "link",
     item: {
@@ -193,7 +193,7 @@ const Navbar = () => {
 
         {/* Mobile Dropdown Menu */}
         {isOpen && (
-          <div className="md:hidden absolute left-[2.5%] right-[2.5%] top-[92px] z-40 rounded-2xl surface-glass border border-terciary/50 shadow-2xl">
+          <div className="md:hidden absolute left-[2.5%] right-[2.5%] top-[92px] z-40 rounded-2xl surface-glass border border-terciary/50">
             <div className="p-4 flex flex-col gap-4 max-h-[calc(100vh-140px)] overflow-y-auto">
               <MenuItems isMobile setIsOpen={setIsOpen} />
               <ThemeToggle
@@ -295,7 +295,7 @@ const ResourcesDropdown = ({
         !isResourcesOpen && "hidden",
       )
     : clsx(
-        "min-w-[220px] rounded-lg border border-terciary bg-primary p-2 shadow-lg",
+        "min-w-[220px] rounded-lg border border-terciary bg-primary p-2",
         !isResourcesOpen && "hidden",
       );
 
