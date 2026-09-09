@@ -12,7 +12,6 @@ import {
   Sun,
   WorkflowIcon,
   X,
-  YoutubeIcon,
 } from "lucide-react";
 import Link from "next/link";
 import {
@@ -43,29 +42,7 @@ type NavItem =
       items: MenuItem[];
     };
 
-const RESOURCES_ITEMS: MenuItem[] = [
-  {
-    link: "/n8n",
-    content: "n8n Workflows",
-    Icon: WorkflowIcon,
-    external: false,
-  },
-  {
-    link: "/programming-challenges",
-    content: "Programming Challenges",
-    Icon: CodeIcon,
-    external: false,
-  },
-];
-
 const NAV_ITEMS: NavItem[] = [
-  // {
-  //   type: "link",
-  //   item: {
-  //     content: "Blog",
-  //     link: "/blog",
-  //   },
-  // },
   {
     type: "link",
     item: {
@@ -73,11 +50,13 @@ const NAV_ITEMS: NavItem[] = [
       link: "/projects",
     },
   },
-  // {
-  //   type: "dropdown",
-  //   label: "Resources",
-  //   items: RESOURCES_ITEMS,
-  // },
+  {
+    type: "link",
+    item: {
+      content: "Books",
+      link: "/books",
+    },
+  },
   {
     type: "link",
     item: {
@@ -97,16 +76,6 @@ const NAV_ITEMS: NavItem[] = [
       external: true,
     },
   },
-  // {
-  //   type: "link",
-  //   item: {
-  //     link: "https://www.youtube.com/@curiousvirtuosity",
-  //     Icon: YoutubeIcon,
-  //     content: "YouTube",
-  //     is_button: true,
-  //     external: true,
-  //   },
-  // },
   {
     type: "link",
     item: {
@@ -166,8 +135,8 @@ const Navbar = () => {
   return (
     /* The 'relative' wrapper ensures the space is reserved in the layout */
     <header className="w-full">
-      <nav className="fixed top-0 left-0 z-50 w-full text-secondary">
-        <div className="w-[95%] mx-auto mt-4 py-4 px-5 rounded-2xl surface-glass flex justify-between items-center">
+      <nav className="absolute top-0 left-0 z-50 w-full text-secondary">
+        <div className="w-[95%] mx-auto mt-4 py-4 px-5 rounded-2xl  flex justify-between items-center">
           <Link href={"/"} className="font-bold tracking-wide">
             Pedro Uzcátegui
           </Link>
