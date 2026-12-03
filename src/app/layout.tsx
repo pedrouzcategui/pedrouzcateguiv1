@@ -15,17 +15,18 @@ const spaceGrotesk = Space_Grotesk({
 const siteUrl = "https://pedrouzcategui.com";
 const siteName = "Pedro Uzcátegui";
 const siteDescription =
-  "Pedro Uzcátegui is a Senior AI and Automation Engineer sharing projects, workflows, and practical guides on AI-powered automation.";
+  "Pedro Uzcátegui is a Forward Deployed Engineer sharing projects, workflows, and practical guides on AI-powered automation.";
 
 const personStructuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: siteName,
   url: siteUrl,
-  jobTitle: "Senior AI & Automation Engineer",
+  jobTitle: "Forward Deployed Engineer",
   sameAs: [
     "https://www.linkedin.com/in/pedro-uzcategui",
     "https://github.com/pedrouzcategui",
+    "https://x.com/pedrouzcategui",
   ],
 };
 
@@ -44,7 +45,7 @@ const websiteStructuredData = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Pedro Uzcátegui | Senior AI & Automation Engineer",
+  title: "Pedro Uzcátegui | Forward Deployed Engineer",
   description: siteDescription,
   applicationName: siteName,
   authors: [{ name: siteName, url: siteUrl }],
@@ -77,7 +78,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName,
-    title: "Pedro Uzcátegui | Senior AI & Automation Engineer",
+    title: "Pedro Uzcátegui | Forward Deployed Engineer",
     description: siteDescription,
     images: [
       {
@@ -90,7 +91,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pedro Uzcátegui | Senior AI & Automation Engineer",
+    title: "Pedro Uzcátegui | Forward Deployed Engineer",
     description: siteDescription,
     images: ["/og-home.jpg"],
   },

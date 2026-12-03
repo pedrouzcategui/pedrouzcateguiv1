@@ -8,6 +8,16 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.join(__dirname),
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          destination: "/portfolio-home.html",
+        },
+      ],
+    };
+  },
 };
 
 const withMDX = createMDX({
