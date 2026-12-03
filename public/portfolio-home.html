@@ -265,6 +265,10 @@
       background: var(--accent-soft);
     }
 
+    .lang-btn { color: var(--ink-dim); }
+    .lang-btn:hover { color: var(--ink-hi); }
+    .lang-btn.is-active { color: var(--cyan); background: var(--cyan-soft); }
+
     .work-row.is-active {
       color: var(--ink-hi);
       background: var(--accent-soft);
@@ -428,18 +432,32 @@
       </a>
 
       <nav aria-label="Primary" class="hidden md:flex items-center gap-1 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink-body)]">
-        <a href="#work" class="px-3.5 py-2 hover:text-[var(--accent-hi)] transition-colors">Work</a>
-        <a href="#principles" class="px-3.5 py-2 hover:text-[var(--accent-hi)] transition-colors">Principles</a>
-        <a href="#contact" class="px-3.5 py-2 hover:text-[var(--accent-hi)] transition-colors">Contact</a>
+        <a href="#work" data-i18n="navWork" class="px-3.5 py-2 hover:text-[var(--accent-hi)] transition-colors">Work</a>
+        <a href="#principles" data-i18n="navPrinciples" class="px-3.5 py-2 hover:text-[var(--accent-hi)] transition-colors">Principles</a>
+        <a href="#contact" data-i18n="navContact" class="px-3.5 py-2 hover:text-[var(--accent-hi)] transition-colors">Contact</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
+        <!-- Hairline CAD Language Switcher (EN / ES / FR — Japanese always preserved) -->
+        <div role="group" aria-label="Language" class="hidden sm:inline-flex items-center border border-[var(--line-mid)] bg-[var(--bg-chassis)] divide-x divide-[var(--line-dim)] font-mono text-[10px] font-extrabold uppercase tracking-[0.1em]">
+          <button type="button" data-lang-btn="en" aria-pressed="true" class="lang-btn is-active min-h-[40px] px-2.5 cursor-pointer transition-colors">EN</button>
+          <button type="button" data-lang-btn="es" aria-pressed="false" class="lang-btn min-h-[40px] px-2.5 cursor-pointer transition-colors">ES</button>
+          <button type="button" data-lang-btn="fr" aria-pressed="false" class="lang-btn min-h-[40px] px-2.5 cursor-pointer transition-colors">FR</button>
+        </div>
+
+        <button
+          id="mobile-lang-cycle"
+          type="button"
+          aria-label="Switch language"
+          class="sm:hidden inline-flex min-h-[38px] min-w-[38px] items-center justify-center border border-[var(--line-mid)] bg-[var(--bg-chassis)] px-2 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[var(--cyan)] cursor-pointer transition-colors"
+        >EN</button>
+
         <a
           href="#contact"
           class="inline-flex min-h-[38px] sm:min-h-[40px] items-center gap-1.5 sm:gap-2 border border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 sm:px-3.5 py-1.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.08em] sm:tracking-[0.1em] text-[var(--accent-hi)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] chamfer-sm transition-colors"
         >
-          <span class="sm:hidden">Contact</span>
-          <span class="hidden sm:inline">Get in Touch</span>
+          <span class="sm:hidden" data-i18n="navContact">Contact</span>
+          <span class="hidden sm:inline" data-i18n="navCta">Get in Touch</span>
           <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
 
@@ -457,11 +475,16 @@
       </div>
     </div>
 
-    <nav id="mobile-nav" aria-label="Mobile" class="hidden md:hidden border-t border-[var(--line-dim)] bg-[var(--bg-chassis)] px-4 py-3">
+    <nav id="mobile-nav" aria-label="Mobile" class="hidden md:hidden border-t border-[var(--line-dim)] bg-[var(--bg-chassis)] px-4 py-3 space-y-2.5">
       <div class="grid grid-cols-3 gap-2 text-xs font-bold uppercase">
-        <a href="#work" class="m-link flex min-h-[44px] items-center justify-center border border-[var(--line-mid)] px-2 text-[var(--ink-hi)]">Work</a>
-        <a href="#principles" class="m-link flex min-h-[44px] items-center justify-center border border-[var(--line-mid)] px-2 text-[var(--ink-hi)]">Principles</a>
-        <a href="#contact" class="m-link flex min-h-[44px] items-center justify-center border border-[var(--accent)] bg-[var(--accent-soft)] px-2 text-[var(--accent-hi)]">Contact</a>
+        <a href="#work" data-i18n="navWork" class="m-link flex min-h-[44px] items-center justify-center border border-[var(--line-mid)] px-2 text-[var(--ink-hi)]">Work</a>
+        <a href="#principles" data-i18n="navPrinciples" class="m-link flex min-h-[44px] items-center justify-center border border-[var(--line-mid)] px-2 text-[var(--ink-hi)]">Principles</a>
+        <a href="#contact" data-i18n="navContact" class="m-link flex min-h-[44px] items-center justify-center border border-[var(--accent)] bg-[var(--accent-soft)] px-2 text-[var(--accent-hi)]">Contact</a>
+      </div>
+      <div role="group" aria-label="Language" class="grid grid-cols-3 border border-[var(--line-mid)] bg-[var(--bg-void)] divide-x divide-[var(--line-dim)] font-mono text-[11px] font-extrabold uppercase tracking-wider">
+        <button type="button" data-lang-btn="en" aria-pressed="true" class="lang-btn is-active min-h-[40px] cursor-pointer transition-colors">EN · English</button>
+        <button type="button" data-lang-btn="es" aria-pressed="false" class="lang-btn min-h-[40px] cursor-pointer transition-colors">ES · Español</button>
+        <button type="button" data-lang-btn="fr" aria-pressed="false" class="lang-btn min-h-[40px] cursor-pointer transition-colors">FR · Français</button>
       </div>
     </nav>
   </header>
@@ -682,22 +705,21 @@
           </h1>
 
           <p class="hero-stagger mt-5 font-mono text-sm sm:text-base font-bold text-[var(--ink-hi)] flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-            <span>Forward Deployed Engineer.</span>
+            <span data-i18n="heroRole">Forward Deployed Engineer.</span>
             <span class="jp-brush text-base sm:text-lg font-normal text-[var(--accent-hi)]/90">前線技術・自動化</span>
           </p>
 
           <p class="hero-stagger prose-copy mx-auto lg:mx-0 mt-3 max-w-[50ch] text-[15px] sm:text-base">
-            I make things. They break. I fix them. They work.
-            Currently building <button type="button" id="hero-lagann-btn" class="font-semibold text-[var(--accent-hi)] underline decoration-[var(--accent)]/60 underline-offset-4 hover:text-[var(--ink-hi)] hover:decoration-[var(--ink-hi)] transition-colors cursor-pointer">Lagann</button>—an internal AI system automating an entire tech department—after 6+ years shipping production systems across 250+ client stacks.
+            <span data-i18n="heroBioBefore">I make things. They break. I fix them. They work. Currently building</span> <button type="button" id="hero-lagann-btn" class="font-semibold text-[var(--accent-hi)] underline decoration-[var(--accent)]/60 underline-offset-4 hover:text-[var(--ink-hi)] hover:decoration-[var(--ink-hi)] transition-colors cursor-pointer">Lagann</button><span data-i18n="heroBioAfter">—an internal AI system automating an entire tech department—after 6+ years shipping production systems across 250+ client stacks.</span>
           </p>
 
           <div class="hero-stagger mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
             <a href="#work" class="k-btn k-btn-solid chamfer-sm">
-              <span>View Work</span>
+              <span data-i18n="heroCtaWork">View Work</span>
               <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M7 7l10 10M17 7v10H7"/></svg>
             </a>
             <a href="#contact" class="k-btn chamfer-sm">
-              <span>Contact</span>
+              <span data-i18n="heroCtaContact">Contact</span>
               <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
@@ -705,16 +727,16 @@
           <!-- Hairline CAD Proof Strip (3 Hard Numbers — Pure Outlines, Clickable into Case Studies) -->
           <div class="hero-stagger mt-8 grid grid-cols-3 border border-[var(--line-mid)] bg-[var(--bg-void)]/75 divide-x divide-[var(--line-dim)]">
             <button type="button" data-open-case="0" class="group text-center lg:text-left p-3 sm:p-3.5 hover:bg-[var(--cyan-soft)] transition-colors cursor-pointer">
-              <div class="font-tech text-xl sm:text-2xl font-bold text-[var(--ink-hi)] group-hover:text-[var(--cyan)] tabular-nums transition-colors">90% AI</div>
+              <div data-i18n="proof1Val" class="font-tech text-xl sm:text-2xl font-bold text-[var(--ink-hi)] group-hover:text-[var(--cyan)] tabular-nums transition-colors">90% AI</div>
               <div class="mt-0.5 font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[var(--ink-dim)]">Lagann · $20K→$10K</div>
             </button>
             <button type="button" data-open-case="1" class="group text-center lg:text-left p-3 sm:p-3.5 hover:bg-[var(--cyan-soft)] transition-colors cursor-pointer">
               <div class="font-tech text-xl sm:text-2xl font-bold text-[var(--ink-hi)] group-hover:text-[var(--cyan)] tabular-nums transition-colors">250+</div>
-              <div class="mt-0.5 font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[var(--ink-dim)]">Client Stacks</div>
+              <div data-i18n="proof2Lbl" class="mt-0.5 font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[var(--ink-dim)]">Client Stacks</div>
             </button>
             <button type="button" data-open-case="1" class="group text-center lg:text-left p-3 sm:p-3.5 hover:bg-[var(--cyan-soft)] transition-colors cursor-pointer">
               <div class="font-tech text-xl sm:text-2xl font-bold text-[var(--cyan)] tabular-nums">-64%</div>
-              <div class="mt-0.5 font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[var(--ink-dim)]">Onboarding (14→5d)</div>
+              <div data-i18n="proof3Lbl" class="mt-0.5 font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[var(--ink-dim)]">Onboarding (14→5d)</div>
             </button>
           </div>
 
@@ -724,7 +746,7 @@
             <a href="https://www.linkedin.com/in/pedro-uzcategui" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-hi)] transition-colors">LinkedIn</a>
             <a href="https://x.com/pedrouzcategui" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-hi)] transition-colors">X</a>
             <a href="/blog" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-hi)] transition-colors">Blog</a>
-            <a href="/pedro-uzcategui-resume.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-hi)] transition-colors">Resume</a>
+            <a href="/pedro-uzcategui-resume.pdf" target="_blank" rel="noopener noreferrer" data-i18n="linkResumeShort" class="hover:text-[var(--accent-hi)] transition-colors">Resume</a>
           </div>
 
         </div>
@@ -766,10 +788,10 @@
       <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-[var(--line-mid)] pb-6">
         <div>
           <h2 id="work-heading" class="font-tech text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[var(--ink-hi)]">
-            <span data-glitch-text="SELECTED">SELECTED</span> <span class="text-[var(--accent-hi)]" data-glitch-text="WORK">WORK</span>
+            <span data-i18n="workH1" data-glitch-text="SELECTED">SELECTED</span> <span class="text-[var(--accent-hi)]" data-i18n="workH2" data-glitch-text="WORK">WORK</span>
             <span class="ml-2.5 align-middle text-xl sm:text-2xl text-[var(--accent-hi)]/75 jp-brush">案件記録</span>
           </h2>
-          <p class="reveal-item work-reveal prose-copy mt-2 max-w-[56ch] text-sm sm:text-[15px]">
+          <p data-i18n="workSub" class="reveal-item work-reveal prose-copy mt-2 max-w-[56ch] text-sm sm:text-[15px]">
             What I'm building now and what I've shipped for clients. Pick any project to inspect or read the full case study.
           </p>
         </div>
@@ -806,7 +828,7 @@
 
             <div class="mt-5 flex flex-wrap items-center gap-3">
               <button id="open-case-btn" type="button" class="k-btn k-btn-solid chamfer-sm">
-                <span>Read Case Study</span>
+                <span data-i18n="readCaseStudy">Read Case Study</span>
                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </button>
               <a id="w-ext-link" href="https://github.com/pedrouzcategui" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center gap-1.5 px-2 text-xs font-bold uppercase tracking-wider text-[var(--ink-body)] hover:text-[var(--accent-hi)] transition-colors">
@@ -844,15 +866,15 @@
               <span id="w-year">2026</span>
             </div>
             <div>
-              <div class="text-[10px] font-bold uppercase text-[var(--ink-dim)]">PROBLEM</div>
+              <div data-i18n="lblProblem" class="text-[10px] font-bold uppercase text-[var(--ink-dim)]">PROBLEM</div>
               <p id="w-prob-short" class="prose-copy mt-1 text-xs"></p>
             </div>
             <div>
-              <div class="text-[10px] font-bold uppercase text-[var(--ink-dim)]">OUTCOME</div>
+              <div data-i18n="lblOutcome" class="text-[10px] font-bold uppercase text-[var(--ink-dim)]">OUTCOME</div>
               <p id="w-res-short" class="prose-copy mt-1 text-xs text-[var(--ink-hi)]"></p>
             </div>
             <button id="open-case-btn-2" type="button" class="w-full inline-flex items-center justify-center gap-2 border border-[var(--line-mid)] bg-[var(--bg-void)] py-2.5 text-[11px] font-bold uppercase tracking-wider text-[var(--accent-hi)] hover:border-[var(--accent)] cursor-pointer transition-colors">
-              <span>Full Case Study</span>
+              <span data-i18n="fullCaseStudy">Full Case Study</span>
               <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
           </div>
@@ -902,10 +924,10 @@
 
         <div class="mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-[var(--line-mid)] pb-5">
           <h2 id="principles-heading" class="font-tech text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[var(--ink-hi)]">
-            <span data-glitch-text="WHAT I">WHAT I</span> <span class="text-[var(--accent-hi)]" data-glitch-text="STAND BY">STAND BY</span>
+            <span data-i18n="prinH1" data-glitch-text="WHAT I">WHAT I</span> <span class="text-[var(--accent-hi)]" data-i18n="prinH2" data-glitch-text="STAND BY">STAND BY</span>
             <span class="ml-2.5 align-middle text-xl sm:text-2xl text-[var(--accent-hi)]/75 jp-brush">基本原則</span>
           </h2>
-          <span class="reveal-item principle-card font-mono text-xs font-bold uppercase text-[var(--ink-dim)]">SPEC // 04 RULES</span>
+          <span data-i18n="prinSpec" class="reveal-item principle-card font-mono text-xs font-bold uppercase text-[var(--ink-dim)]">SPEC // 04 RULES</span>
         </div>
 
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -914,8 +936,8 @@
               <span>01</span>
               <span class="jp-brush text-lg text-[var(--accent-hi)]/85">事実優先</span>
             </div>
-            <h3 class="mt-4 font-tech text-2xl font-bold uppercase text-[var(--ink-hi)]">Facts over wishes</h3>
-            <p class="prose-copy mt-2.5 text-sm">
+            <h3 data-i18n="p1Title" class="mt-4 font-tech text-2xl font-bold uppercase text-[var(--ink-hi)]">Facts over wishes</h3>
+            <p data-i18n="p1Body" class="prose-copy mt-2.5 text-sm">
               Measure outputs against real data. If a deterministic script beats an LLM prompt, delete the prompt and ship the script.
             </p>
           </div>
@@ -925,8 +947,8 @@
               <span>02</span>
               <span class="jp-brush text-lg text-[var(--accent-hi)]/85">着実実装</span>
             </div>
-            <h3 class="mt-4 font-tech text-2xl font-bold uppercase text-[var(--ink-hi)]">Small builds over big talk</h3>
-            <p class="prose-copy mt-2.5 text-sm">
+            <h3 data-i18n="p2Title" class="mt-4 font-tech text-2xl font-bold uppercase text-[var(--ink-hi)]">Small builds over big talk</h3>
+            <p data-i18n="p2Body" class="prose-copy mt-2.5 text-sm">
               Small working modules deployed today beat bloated platform decks that never ship. Build, observe, tighten, repeat.
             </p>
           </div>
@@ -936,8 +958,8 @@
               <span>03</span>
               <span class="jp-brush text-lg text-[var(--accent-hi)]/85">実戦耐久</span>
             </div>
-            <h3 class="mt-4 font-tech text-2xl font-bold uppercase text-[var(--ink-hi)]">Build for real friction</h3>
-            <p class="prose-copy mt-2.5 text-sm">
+            <h3 data-i18n="p3Title" class="mt-4 font-tech text-2xl font-bold uppercase text-[var(--ink-hi)]">Build for real friction</h3>
+            <p data-i18n="p3Body" class="prose-copy mt-2.5 text-sm">
               Demos are clean; production has broken webhooks, rate limits, and malformed JSON. Engineer retries and strict schemas for the messy 5%.
             </p>
           </div>
@@ -947,8 +969,8 @@
               <span>04</span>
               <span class="jp-brush text-lg text-[var(--accent-hi)]/85">誠実対話</span>
             </div>
-            <h3 class="mt-4 font-tech text-2xl font-bold uppercase text-[var(--ink-hi)]">No fakeness</h3>
-            <p class="prose-copy mt-2.5 text-sm">
+            <h3 data-i18n="p4Title" class="mt-4 font-tech text-2xl font-bold uppercase text-[var(--ink-hi)]">No fakeness</h3>
+            <p data-i18n="p4Body" class="prose-copy mt-2.5 text-sm">
               Plain language and honest tradeoffs. If something is broken or the wrong tool for the job, I say so directly and fix what matters.
             </p>
           </div>
@@ -995,11 +1017,11 @@
         <div class="reveal-item contact-panel lg:col-span-7 tech-frame p-6 sm:p-8">
           <div class="flex items-baseline justify-between gap-3">
             <h2 id="contact-heading" class="font-tech text-3xl sm:text-4xl font-bold uppercase text-[var(--ink-hi)]">
-              <span data-glitch-text="GET IN">GET IN</span> <span class="text-[var(--accent-hi)]" data-glitch-text="TOUCH">TOUCH</span>
+              <span data-i18n="contactH1" data-glitch-text="GET IN">GET IN</span> <span class="text-[var(--accent-hi)]" data-i18n="contactH2" data-glitch-text="TOUCH">TOUCH</span>
             </h2>
             <span class="jp-brush text-lg text-[var(--accent-hi)]/85">直接連絡</span>
           </div>
-          <p class="prose-copy mt-2 text-sm">
+          <p data-i18n="contactSub" class="prose-copy mt-2 text-sm">
             Tell me what you're building or trying to automate.
           </p>
 
@@ -1007,26 +1029,26 @@
           <form id="contact-form" class="mt-6 space-y-4" novalidate>
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label for="f-name" class="block text-[11px] font-bold uppercase tracking-wider text-[var(--ink-dim)] mb-1.5">Name</label>
-                <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Your name" class="field-input" />
+                <label for="f-name" data-i18n="lblName" class="block text-[11px] font-bold uppercase tracking-wider text-[var(--ink-dim)] mb-1.5">Name</label>
+                <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Your name" data-i18n-placeholder="phName" class="field-input" />
               </div>
               <div>
-                <label for="f-email" class="block text-[11px] font-bold uppercase tracking-wider text-[var(--ink-dim)] mb-1.5">Email</label>
-                <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" class="field-input" />
+                <label for="f-email" data-i18n="lblEmail" class="block text-[11px] font-bold uppercase tracking-wider text-[var(--ink-dim)] mb-1.5">Email</label>
+                <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" data-i18n-placeholder="phEmail" class="field-input" />
               </div>
             </div>
 
             <div>
-              <label for="f-msg" class="block text-[11px] font-bold uppercase tracking-wider text-[var(--ink-dim)] mb-1.5">Message</label>
-              <textarea id="f-msg" name="message" rows="4" required placeholder="What are you building and what's the timeline?" class="field-input resize-y"></textarea>
+              <label for="f-msg" data-i18n="lblMsg" class="block text-[11px] font-bold uppercase tracking-wider text-[var(--ink-dim)] mb-1.5">Message</label>
+              <textarea id="f-msg" name="message" rows="4" required placeholder="What are you building and what's the timeline?" data-i18n-placeholder="phMsg" class="field-input resize-y"></textarea>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
               <button id="form-submit-btn" type="submit" class="k-btn k-btn-solid chamfer-sm">
-                <span id="form-submit-label">Send Message</span>
+                <span id="form-submit-label" data-i18n="btnSend">Send Message</span>
                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </button>
-              <span class="text-[11px] text-[var(--ink-dim)]">Direct: <strong class="text-[var(--ink-hi)]">pedro@pedrouzcategui.com</strong></span>
+              <span class="text-[11px] text-[var(--ink-dim)]"><span data-i18n="lblDirect">Direct:</span> <strong class="text-[var(--ink-hi)]">pedro@pedrouzcategui.com</strong></span>
             </div>
 
             <div id="form-status" role="status" aria-live="polite" class="min-h-[1.25rem] text-xs font-bold"></div>
@@ -1037,7 +1059,7 @@
         <div class="lg:col-span-5 flex flex-col gap-5">
           <div class="reveal-item contact-panel tech-frame p-6">
             <div class="flex items-center justify-between">
-              <h3 id="links-heading" class="font-tech text-xl font-bold uppercase text-[var(--ink-hi)]" data-glitch-text="LINKS">LINKS</h3>
+              <h3 id="links-heading" class="font-tech text-xl font-bold uppercase text-[var(--ink-hi)]" data-i18n="linksHeading" data-glitch-text="LINKS">LINKS</h3>
               <span class="jp-brush text-lg text-[var(--accent-hi)]/85">外部リンク</span>
             </div>
             <div class="mt-4 space-y-2.5">
@@ -1054,11 +1076,11 @@
                 <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </a>
               <a href="/blog" target="_blank" rel="noopener noreferrer" class="contact-link-row k-btn w-full justify-between chamfer-sm">
-                <span>Writing // Blog</span>
+                <span data-i18n="linkBlog">Writing // Blog</span>
                 <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </a>
               <a href="/pedro-uzcategui-resume.pdf" target="_blank" rel="noopener noreferrer" class="contact-link-row k-btn w-full justify-between chamfer-sm">
-                <span>Resume // PDF</span>
+                <span data-i18n="linkResume">Resume // PDF</span>
                 <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </a>
             </div>
@@ -1066,13 +1088,13 @@
 
           <div class="reveal-item contact-panel tech-frame p-5 flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <div class="text-[10px] font-bold uppercase text-[var(--ink-dim)]">DIRECT EMAIL</div>
+              <div data-i18n="lblDirectEmail" class="text-[10px] font-bold uppercase text-[var(--ink-dim)]">DIRECT EMAIL</div>
               <div class="mt-0.5 text-xs sm:text-sm font-bold text-[var(--accent-hi)] truncate">pedro@pedrouzcategui.com</div>
             </div>
             <button id="copy-email-btn" type="button" data-email="pedro@pedrouzcategui.com" class="k-btn py-2 px-3.5 shrink-0">
               <svg id="copy-clip" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><rect x="9" y="9" width="13" height="13"/><path d="M5 15H4V4h11v1"/></svg>
               <svg id="copy-check" class="hidden h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span id="copy-label">Copy</span>
+              <span id="copy-label" data-i18n="btnCopy">Copy</span>
             </button>
           </div>
         </div>
@@ -1092,9 +1114,9 @@
         <span class="jp-brush text-sm text-[var(--accent-hi)]/85">自動化設計</span>
       </div>
       <div class="flex items-center gap-4 md:pr-44">
-        <span class="hidden sm:inline"><kbd class="border border-[var(--line-mid)] px-1.5 py-0.5 text-[var(--ink-hi)]">←</kbd><kbd class="border border-[var(--line-mid)] px-1.5 py-0.5 text-[var(--ink-hi)]">→</kbd> Work</span>
+        <span class="hidden sm:inline"><kbd class="border border-[var(--line-mid)] px-1.5 py-0.5 text-[var(--ink-hi)]">←</kbd><kbd class="border border-[var(--line-mid)] px-1.5 py-0.5 text-[var(--ink-hi)]">→</kbd> <span data-i18n="navWork">Work</span></span>
         <a href="#top" class="inline-flex min-h-[36px] items-center gap-1 border border-[var(--line-mid)] px-3 text-[var(--ink-hi)] hover:border-[var(--accent)] hover:text-[var(--accent-hi)] transition-colors">
-          <span>Top</span>
+          <span data-i18n="btnTop">Top</span>
           <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
         </a>
       </div>
@@ -1131,20 +1153,20 @@
 
         <div class="mt-6 space-y-5">
           <div>
-            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-hi)]">The Problem</h4>
+            <h4 data-i18n="drawerProblem" class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-hi)]">The Problem</h4>
             <p id="cd-problem" class="prose-copy mt-1.5 text-sm sm:text-[15px]"></p>
           </div>
           <div>
-            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-hi)]">What I Built</h4>
+            <h4 data-i18n="drawerBuilt" class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-hi)]">What I Built</h4>
             <p id="cd-built" class="prose-copy mt-1.5 text-sm sm:text-[15px]"></p>
             <ul id="cd-points" class="mt-3 space-y-2 text-sm text-[var(--ink-hi)]"></ul>
           </div>
           <div>
-            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-[#34D399]">Outcome</h4>
+            <h4 data-i18n="drawerOutcome" class="text-[11px] font-extrabold uppercase tracking-wider text-[#34D399]">Outcome</h4>
             <p id="cd-outcome" class="prose-copy mt-1.5 text-sm sm:text-[15px] text-[var(--ink-hi)]"></p>
           </div>
           <div>
-            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--ink-dim)]">Stack</h4>
+            <h4 data-i18n="drawerStack" class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--ink-dim)]">Stack</h4>
             <div id="cd-stack" class="mt-2 flex flex-wrap gap-1.5"></div>
           </div>
         </div>
@@ -1158,7 +1180,7 @@
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M7 17L17 7M7 7h10v10"/></svg>
           </a>
           <a href="#contact" id="cd-contact-jump" class="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--ink-body)] hover:text-[var(--accent-hi)]">
-            <span>Discuss a similar build</span>
+            <span data-i18n="drawerDiscuss">Discuss a similar build</span>
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -1166,10 +1188,10 @@
         <div class="flex items-center justify-between gap-3 border-t border-[var(--line-dim)] pt-4 text-xs font-bold uppercase">
           <button id="cd-prev-btn" type="button" class="inline-flex min-h-[40px] items-center gap-2 border border-[var(--line-mid)] px-3 py-1.5 text-[var(--ink-body)] hover:border-[var(--accent)] hover:text-[var(--accent-hi)] cursor-pointer transition-colors">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg>
-            <span>Prev Case</span>
+            <span data-i18n="drawerPrev">Prev Case</span>
           </button>
           <button id="cd-next-btn" type="button" class="inline-flex min-h-[40px] items-center gap-2 border border-[var(--line-mid)] px-3 py-1.5 text-[var(--ink-body)] hover:border-[var(--accent)] hover:text-[var(--accent-hi)] cursor-pointer transition-colors">
-            <span>Next Case</span>
+            <span data-i18n="drawerNext">Next Case</span>
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         </div>
@@ -1240,6 +1262,478 @@
         } else if (headingEl.hasAttribute('data-glitch-text')) {
           glitchDecode(headingEl, headingEl.getAttribute('data-glitch-text'), duration);
         }
+      }
+
+      // ----------------------------------------------------------------------
+      // 0B. MULTI-LANGUAGE ENGINE (EN / ES / FR — JAPANESE ALWAYS PRESERVED)
+      // ----------------------------------------------------------------------
+      const UI_I18N = {
+        en: {
+          pageTitle: 'Pedro Uzcátegui — Forward Deployed Engineer',
+          metaDesc: 'Pedro Uzcátegui — Forward Deployed Engineer. Lagann internal tech-department automation, client case studies, principles, and direct contact.',
+          navWork: 'Work',
+          navPrinciples: 'Principles',
+          navContact: 'Contact',
+          navCta: 'Get in Touch',
+          heroRole: 'Forward Deployed Engineer.',
+          heroBioBefore: 'I make things. They break. I fix them. They work. Currently building',
+          heroBioAfter: '—an internal AI system automating an entire tech department—after 6+ years shipping production systems across 250+ client stacks.',
+          heroCtaWork: 'View Work',
+          heroCtaContact: 'Contact',
+          proof1Val: '90% AI',
+          proof2Lbl: 'Client Stacks',
+          proof3Lbl: 'Onboarding (14→5d)',
+          linkResumeShort: 'Resume',
+          workH1: 'SELECTED',
+          workH2: 'WORK',
+          workSub: "What I'm building now and what I've shipped for clients. Pick any project to inspect or read the full case study.",
+          readCaseStudy: 'Read Case Study',
+          lblProblem: 'PROBLEM',
+          lblOutcome: 'OUTCOME',
+          fullCaseStudy: 'Full Case Study',
+          prinH1: 'WHAT I',
+          prinH2: 'STAND BY',
+          prinSpec: 'SPEC // 04 RULES',
+          p1Title: 'Facts over wishes',
+          p1Body: 'Measure outputs against real data. If a deterministic script beats an LLM prompt, delete the prompt and ship the script.',
+          p2Title: 'Small builds over big talk',
+          p2Body: 'Small working modules deployed today beat bloated platform decks that never ship. Build, observe, tighten, repeat.',
+          p3Title: 'Build for real friction',
+          p3Body: 'Demos are clean; production has broken webhooks, rate limits, and malformed JSON. Engineer retries and strict schemas for the messy 5%.',
+          p4Title: 'No fakeness',
+          p4Body: 'Plain language and honest tradeoffs. If something is broken or the wrong tool for the job, I say so directly and fix what matters.',
+          contactH1: 'GET IN',
+          contactH2: 'TOUCH',
+          contactSub: "Tell me what you're building or trying to automate.",
+          lblName: 'Name',
+          phName: 'Your name',
+          lblEmail: 'Email',
+          phEmail: 'you@company.com',
+          lblMsg: 'Message',
+          phMsg: "What are you building and what's the timeline?",
+          btnSend: 'Send Message',
+          btnSending: 'Sending...',
+          lblDirect: 'Direct:',
+          linksHeading: 'LINKS',
+          linkBlog: 'Writing // Blog',
+          linkResume: 'Resume // PDF',
+          lblDirectEmail: 'DIRECT EMAIL',
+          btnCopy: 'Copy',
+          btnCopied: 'Copied',
+          btnTop: 'Top',
+          drawerProblem: 'The Problem',
+          drawerBuilt: 'What I Built',
+          drawerOutcome: 'Outcome',
+          drawerStack: 'Stack',
+          drawerDiscuss: 'Discuss a similar build',
+          drawerPrev: 'Prev Case',
+          drawerNext: 'Next Case',
+          formErrInvalid: 'Please enter your name, a valid email, and a message.',
+          formDispatch: 'Dispatching message...',
+          formSent: (name, email) => `Sent — thanks ${name}. I'll reply to ${email} directly.`,
+          formFail: 'Could not send right now — please email pedro@pedrouzcategui.com directly.',
+        },
+        es: {
+          pageTitle: 'Pedro Uzcátegui — Ingeniero Forward Deployed',
+          metaDesc: 'Pedro Uzcátegui — Ingeniero Forward Deployed. Lagann, automatización con IA para departamentos técnicos, casos de estudio, principios y contacto.',
+          navWork: 'Proyectos',
+          navPrinciples: 'Principios',
+          navContact: 'Contacto',
+          navCta: 'Hablemos',
+          heroRole: 'Ingeniero Forward Deployed.',
+          heroBioBefore: 'Creo cosas. Se rompen. Las arreglo. Funcionan. Actualmente construyo',
+          heroBioAfter: '—un sistema interno de IA que automatiza todo un departamento técnico—tras más de 6 años desplegando sistemas en producción para más de 250 clientes.',
+          heroCtaWork: 'Ver Proyectos',
+          heroCtaContact: 'Contacto',
+          proof1Val: '90% IA',
+          proof2Lbl: 'Entornos Cliente',
+          proof3Lbl: 'Onboarding (14→5d)',
+          linkResumeShort: 'CV',
+          workH1: 'PROYECTOS',
+          workH2: 'CLAVE',
+          workSub: 'Lo que construyo hoy y lo que he entregado a clientes. Elige cualquier proyecto para inspeccionarlo o leer el caso completo.',
+          readCaseStudy: 'Leer Caso de Estudio',
+          lblProblem: 'PROBLEMA',
+          lblOutcome: 'RESULTADO',
+          fullCaseStudy: 'Caso Completo',
+          prinH1: 'EN LO QUE',
+          prinH2: 'CREO',
+          prinSpec: 'SPEC // 04 REGLAS',
+          p1Title: 'Hechos sobre deseos',
+          p1Body: 'Mide resultados con datos reales. Si un script determinista supera a un prompt de LLM, borra el prompt y despliega el script.',
+          p2Title: 'Entregas pequeñas sobre grandes discursos',
+          p2Body: 'Módulos pequeños funcionando hoy superan a arquitecturas eternas que nunca salen a producción. Construye, mide, ajusta y repite.',
+          p3Title: 'Construir para la fricción real',
+          p3Body: 'Las demos son limpias; producción tiene webhooks rotos, límites de API y JSON malformado. Diseña reintentos y esquemas estrictos para ese 5% caótico.',
+          p4Title: 'Cero falsedad',
+          p4Body: 'Lenguaje directo y criterios honestos. Si algo falla o es la herramienta equivocada, lo digo de frente y soluciono lo que importa.',
+          contactH1: 'PONTE EN',
+          contactH2: 'CONTACTO',
+          contactSub: 'Cuéntame qué estás construyendo o qué necesitas automatizar.',
+          lblName: 'Nombre',
+          phName: 'Tu nombre',
+          lblEmail: 'Correo',
+          phEmail: 'tu@empresa.com',
+          lblMsg: 'Mensaje',
+          phMsg: '¿Qué estás construyendo y cuál es el plazo?',
+          btnSend: 'Enviar Mensaje',
+          btnSending: 'Enviando...',
+          lblDirect: 'Directo:',
+          linksHeading: 'ENLACES',
+          linkBlog: 'Artículos // Blog',
+          linkResume: 'Currículum // PDF',
+          lblDirectEmail: 'CORREO DIRECTO',
+          btnCopy: 'Copiar',
+          btnCopied: 'Copiado',
+          btnTop: 'Arriba',
+          drawerProblem: 'El Problema',
+          drawerBuilt: 'Qué Construí',
+          drawerOutcome: 'Resultado',
+          drawerStack: 'Tecnologías',
+          drawerDiscuss: 'Hablar de un proyecto similar',
+          drawerPrev: 'Anterior',
+          drawerNext: 'Siguiente',
+          formErrInvalid: 'Por favor ingresa tu nombre, un correo válido y un mensaje.',
+          formDispatch: 'Enviando mensaje...',
+          formSent: (name, email) => `Enviado — gracias, ${name}. Responderé directamente a ${email}.`,
+          formFail: 'No se pudo enviar ahora — escríbeme directamente a pedro@pedrouzcategui.com.',
+        },
+        fr: {
+          pageTitle: 'Pedro Uzcátegui — Ingénieur Forward Deployed',
+          metaDesc: 'Pedro Uzcátegui — Ingénieur Forward Deployed. Lagann, automatisation IA pour départements tech, études de cas, principes et contact.',
+          navWork: 'Projets',
+          navPrinciples: 'Principes',
+          navContact: 'Contact',
+          navCta: 'Me Contacter',
+          heroRole: 'Ingénieur Forward Deployed.',
+          heroBioBefore: 'Je construis des systèmes. Ils cassent. Je les répare. Ils tournent. Je développe actuellement',
+          heroBioAfter: '—un système IA interne automatisant tout un département tech—après plus de 6 ans à livrer en production sur plus de 250 environnements clients.',
+          heroCtaWork: 'Voir les Projets',
+          heroCtaContact: 'Contact',
+          proof1Val: '90% IA',
+          proof2Lbl: 'Stacks Clients',
+          proof3Lbl: 'Intégration (14→5j)',
+          linkResumeShort: 'CV',
+          workH1: 'PROJETS',
+          workH2: 'SÉLECTIONNÉS',
+          workSub: "Ce que je développe aujourd'hui et ce que j'ai livré en production. Sélectionnez un projet pour l'inspecter ou lire l'étude de cas.",
+          readCaseStudy: "Lire l'Étude de Cas",
+          lblProblem: 'PROBLÈME',
+          lblOutcome: 'RÉSULTAT',
+          fullCaseStudy: 'Étude Complète',
+          prinH1: 'MES',
+          prinH2: 'PRINCIPES',
+          prinSpec: 'SPEC // 04 RÈGLES',
+          p1Title: 'Les faits avant les souhaits',
+          p1Body: 'Mesurez les résultats sur des données réelles. Si un script déterministe bat un prompt LLM, supprimez le prompt et livrez le script.',
+          p2Title: 'Du concret plutôt que des discours',
+          p2Body: 'De petits modules déployés aujourd’hui valent mieux que des plateformes théoriques qui ne sortent jamais. Construire, observer, ajuster, répéter.',
+          p3Title: 'Concevoir pour la vraie friction',
+          p3Body: 'Les démos sont propres ; la production comporte des webhooks cassés, des limites de débit et du JSON invalide. Prévoyez des retries et des schémas stricts pour les 5% critiques.',
+          p4Title: 'Zéro artifice',
+          p4Body: 'Langage clair et arbitrages honnêtes. Si quelque chose casse ou que l’outil n’est pas le bon, je le dis franchement et je règle l’essentiel.',
+          contactH1: 'PRENDRE',
+          contactH2: 'CONTACT',
+          contactSub: 'Dites-moi ce que vous construisez ou souhaitez automatiser.',
+          lblName: 'Nom',
+          phName: 'Votre nom',
+          lblEmail: 'E-mail',
+          phEmail: 'vous@entreprise.com',
+          lblMsg: 'Message',
+          phMsg: 'Que construisez-vous et quelle est votre échéance ?',
+          btnSend: 'Envoyer',
+          btnSending: 'Envoi...',
+          lblDirect: 'Direct :',
+          linksHeading: 'LIENS',
+          linkBlog: 'Articles // Blog',
+          linkResume: 'CV // PDF',
+          lblDirectEmail: 'E-MAIL DIRECT',
+          btnCopy: 'Copier',
+          btnCopied: 'Copié',
+          btnTop: 'Haut',
+          drawerProblem: 'Le Problème',
+          drawerBuilt: "Ce Que J'ai Construit",
+          drawerOutcome: 'Résultat',
+          drawerStack: 'Stack',
+          drawerDiscuss: "Discuter d'un projet similaire",
+          drawerPrev: 'Précédent',
+          drawerNext: 'Suivant',
+          formErrInvalid: 'Veuillez saisir votre nom, un e-mail valide et un message.',
+          formDispatch: 'Envoi du message...',
+          formSent: (name, email) => `Envoyé — merci ${name}. Je répondrai directement à ${email}.`,
+          formFail: "Impossible d'envoyer pour le moment — écrivez directement à pedro@pedrouzcategui.com.",
+        },
+      };
+
+      const CASE_I18N = {
+        es: {
+          lagann: {
+            badge: 'HERRAMIENTA INTERNA',
+            client: 'Automatización Dept. Tech',
+            metric: '$20K → $10K · 90% IA · <1H',
+            title: 'Lagann',
+            summary: 'Sistema interno diseñado para automatizar todo un departamento técnico—ejecutando el 90% de tareas de clientes con IA a la mitad del costo y en menos de una hora.',
+            problemShort: 'Operar un departamento técnico cuesta ~$20K/mes y las solicitudes se acumulan en trabajo manual en portales.',
+            resultShort: 'Objetivo: $10K/mes (-50%), 90% ejecución IA, 99% eficacia y entregas en menos de 1 hora.',
+            problem: 'Operar un departamento técnico tradicional cuesta cerca de $20K/mes en personal y coordinación, con ingenieros dedicando gran parte de la semana a hacer clic en portales de clientes, configurar herramientas y vaciar colas repetitivas.',
+            built: 'Construí Lagann como motor interno de automatización que ejecuta el 90% del trabajo diario del departamento—incluyendo flujos completos en navegador—con agentes IA respaldados por verificación estricta.',
+            points: [
+              'Automatiza el 90% de solicitudes técnicas rutinarias de extremo a extremo, incluyendo flujos multipaso en portales sin API.',
+              'Envuelve cada ejecución del agente en validaciones deterministas, compuertas de evaluación y escalado limpio para apuntar al 99% de eficacia.',
+              'Reduce el tiempo de entrega al cliente a menos de una hora mientras recorta el costo mensual de ~$20K hacia $10K.',
+            ],
+            outcome: 'Objetivo en producción: reducir a la mitad el costo operativo (~$20K → $10K/mes), ejecutar el 90% de tareas vía IA al 99% de eficacia y completar solicitudes en menos de una hora.',
+            linkLabel: 'GitHub',
+            caption: 'LAGANN // 90% IA · 99% EFICACIA · <1H ENTREGA',
+          },
+          'gmm-ops': {
+            badge: 'PROYECTO CLIENTE',
+            client: 'Gym Member Machine',
+            year: '2024–HOY',
+            metric: '-64% ONBOARDING · 250+ CLIENTES',
+            title: 'Onboarding y Operaciones',
+            summary: 'Automatización de onboarding, tickets, flujos de call-center y bots de IA para un equipo que atiende a más de 250 clientes activos.',
+            problemShort: 'Integrar nuevos clientes tomaba 14 días de traspasos manuales entre CRM, ClickUp y call-center.',
+            resultShort: 'Reduje el onboarding a 5 días (-64%) mediante más de 500 flujos de automatización en producción.',
+            problem: 'Atender a más de 250 clientes hacía que el onboarding, offboarding, tickets y asignación de leads se estancaran por traspasos manuales entre GoHighLevel, ClickUp, Jotform y Slack. El promedio era de 14 días.',
+            built: 'Diseñé y construí toda la infraestructura de automatización mientras lideraba los equipos técnico y de call-center que la operaban.',
+            points: [
+              'Desplegué más de 500 flujos modulares en Make, Zapier y snapshots de GoHighLevel.',
+              'Conecté APIs OAuth 2.0 con tablas centralizadas en Supabase y PostgreSQL para mantener estado confiable.',
+              'Construí bots de IA, paneles internos en ReTool y alertas en tiempo real en Slack.',
+            ],
+            outcome: 'Redujo el tiempo de onboarding de clientes en un 64% (de 14 días a 5 días) soportando de forma estable más de 250 entornos de clientes.',
+            linkLabel: 'Currículum PDF',
+            caption: '250+ ENTORNOS CLIENTE // 500+ FLUJOS',
+          },
+          'cbs-consulting': {
+            badge: 'PROYECTO CLIENTE',
+            client: 'Chase B Snow Consulting',
+            year: '2022–HOY',
+            metric: 'OPS MULTICLIENTE',
+            title: 'Pipelines de Ads, CRM y APIs',
+            summary: 'Sistemas de automatización a medida conectando Facebook Marketing Insights, CRMs, Gravity Forms y Supabase.',
+            problemShort: 'Los clientes tenían reportes de anuncios, formularios y datos de CRM desconectados entre herramientas.',
+            resultShort: 'Unifiqué reportes e ingresos en pipelines API automatizados más una herramienta React para GHL.',
+            problem: 'Los clientes de consultoría necesitaban puentes confiables entre formularios WordPress/Gravity Forms, reportes de Facebook Ads Insights, ClickUp, Slack y sus CRMs sin frágiles exportaciones CSV manuales.',
+            built: 'Desarrollé backends de automatización combinando n8n, Zapier, Power Automate y servicios en Python/JavaScript.',
+            points: [
+              'Conecté Facebook Marketing Insights API, Slack, Google Sheets y CRMs mediante OAuth 2.0.',
+              'Centralicé registros operativos de clientes en Supabase con scripts de validación.',
+              'Construí un personalizador de temas de GoHighLevel en React.js para adaptar dashboards de clientes.',
+            ],
+            outcome: 'Eliminó el trabajo repetitivo de reportes manuales y entregó pipelines limpios y mantenibles entre herramientas.',
+            linkLabel: 'GitHub',
+            caption: 'ENRUTAMIENTO MULTI-API // OAUTH 2.0',
+          },
+          'landing-gen': {
+            badge: 'PUBLICADO',
+            client: 'pedrouzcategui.com',
+            metric: 'GENERACIÓN < 60S',
+            title: 'Generador de Landing Pages',
+            summary: 'Genera landing pages de conversión editables en menos de un minuto usando Next.js, OpenAI y Grape.js.',
+            problemShort: 'Maquetar landing pages de campaña desde cero frena la velocidad para probar ofertas.',
+            resultShort: 'Genera páginas completas en menos de 60 segundos dentro de un lienzo editable drag-and-drop.',
+            problem: 'Los equipos de marketing pierden horas armando estructuras repetitivas de landing pages antes de poder probar copy u ofertas.',
+            built: 'Construí una aplicación web en Next.js conectando generación de páginas con OpenAI directamente a un editor visual por bloques en Grape.js.',
+            points: [
+              'Genera secciones estructuradas de página a partir de un brief corto en menos de un minuto.',
+              'Carga el resultado directamente en Grape.js para ajustar diseño y textos visualmente.',
+              'Separación limpia entre la generación con IA y la edición final en HTML/CSS.',
+            ],
+            outcome: 'Comprime la creación de landing pages de horas a menos de un minuto manteniendo control visual completo.',
+            linkLabel: 'Ver Proyecto',
+            caption: 'OPENAI -> LIENZO GRAPE.JS (< 60S)',
+          },
+          'web-crawler': {
+            badge: 'PUBLICADO',
+            client: 'Flujo IA n8n',
+            metric: 'CERO SELECTORES CSS',
+            title: 'Crawler y Extractor Web',
+            summary: 'Rastrea páginas web por HTTP, extrae JSON estructurado con Claude Sonnet 4.5 y guarda vía upsert en PostgreSQL.',
+            problemShort: 'Los scrapers tradicionales se rompen cada vez que un sitio cambia su marcado HTML.',
+            resultShort: 'Extrae JSON tipado directo a PostgreSQL sin mantener selectores frágiles.',
+            problem: 'Extraer inteligencia estructurada de páginas externas suele requerir mantener scrapers CSS/XPath frágiles que fallan en silencio cuando cambian los diseños.',
+            built: 'Construí un flujo en n8n usando el módulo HTTP nativo, extracción estructurada con Claude Sonnet 4.5 y upserts a PostgreSQL.',
+            points: [
+              'Obtiene URLs objetivo limpiamente vía HTTP nativo sin infraestructura pesada de scraping.',
+              'Instruye a Claude Sonnet 4.5 con reglas estrictas de esquema para obtener JSON confiable.',
+              'Inserta y actualiza registros relacionales limpios directamente en PostgreSQL.',
+            ],
+            outcome: 'Extracción web confiable sin selectores que aterriza datos estructurados directo en SQL.',
+            linkLabel: 'Ver Flujo',
+            caption: 'HTTP -> CLAUDE 4.5 -> POSTGRESQL',
+          },
+          'finance-manager': {
+            badge: 'PUBLICADO',
+            client: 'App Full-Stack',
+            metric: 'SPA EN DOCKER',
+            title: 'Gestor Financiero',
+            summary: 'Aplicación full-stack en Laravel + React/Inertia para controlar transacciones, presupuestos mensuales, reportes y sincronización multidispositivo.',
+            problemShort: 'Personas y equipos pequeños superan rápido las hojas de cálculo desordenadas para controlar gastos.',
+            resultShort: 'App full-stack contenerizada con sincronización en tiempo real y reportes de gastos.',
+            problem: 'El seguimiento financiero personal y de pequeños negocios se desordena rápidamente entre hojas de cálculo y dispositivos desconectados.',
+            built: 'Desarrollé una aplicación web full-stack combinando APIs en Laravel con una SPA en React.js + Inertia.js y ShadCN UI.',
+            points: [
+              'Registro categorizado de ingresos y gastos con etiquetas y gráficos de presupuesto mensual.',
+              'Reportes de gasto financiero y sincronización multidispositivo en tiempo real.',
+              'Empaquetada en contenedores Docker con autenticación segura y validación del lado del servidor.',
+            ],
+            outcome: 'Aplicación financiera full-stack rápida y responsiva lista para despliegue self-hosted.',
+            linkLabel: 'Ver Proyecto',
+            caption: 'LARAVEL + REACT + INERTIA + DOCKER',
+          },
+        },
+        fr: {
+          lagann: {
+            badge: 'OUTIL INTERNE',
+            client: 'Automatisation Dépt. Tech',
+            metric: '$20K → $10K · 90% IA · <1H',
+            title: 'Lagann',
+            summary: "Système interne conçu pour automatiser tout un département tech—exécutant 90% des tâches clients par IA à moitié coût et en moins d'une heure.",
+            problemShort: "Faire tourner un département tech coûte ~$20K/mois et les demandes s'empilent derrière des actions manuelles sur portails.",
+            resultShort: "Cible : $10K/mois (-50%), 90% d'exécution IA, 99% d'efficacité et livraison en moins d'1 heure.",
+            problem: "Un département technique classique coûte environ $20K/mois en effectifs et coordination, avec des ingénieurs passant la majeure partie de leur semaine à cliquer dans des portails clients et traiter des files de tickets répétitifs.",
+            built: "J'ai conçu Lagann comme moteur interne d'automatisation exécutant 90% du travail quotidien du département—y compris des workflows navigateur complets—via des agents IA encadrés par des vérifications strictes.",
+            points: [
+              "Automatise 90% des demandes techniques courantes de bout en bout, y compris les tâches navigateur multi-étapes sans API.",
+              "Encadre chaque exécution d'agent par des contrôles déterministes, des évaluations et une escalade propre pour viser 99% d'efficacité.",
+              "Réduit le délai de livraison client à moins d'une heure tout en ramenant le coût mensuel de ~$20K vers $10K.",
+            ],
+            outcome: "Objectif en production : diviser par deux le coût mensuel (~$20K → $10K/mois), exécuter 90% des tâches par IA à 99% d'efficacité et livrer en moins d'une heure.",
+            linkLabel: 'GitHub',
+            caption: 'LAGANN // 90% IA · 99% EFFICACITÉ · <1H',
+          },
+          'gmm-ops': {
+            badge: 'PROJET CLIENT',
+            client: 'Gym Member Machine',
+            year: '2024–AUJ.',
+            metric: '-64% INTÉGRATION · 250+ CLIENTS',
+            title: 'Onboarding & Opérations',
+            summary: "Automatisation de l'onboarding, des tickets, du call-center et de bots IA pour une équipe gérant plus de 250 clients actifs.",
+            problemShort: "L'intégration des nouveaux clients prenait 14 jours de transferts manuels entre CRM, ClickUp et call-center.",
+            resultShort: "Onboarding réduit à 5 jours (-64%) grâce à plus de 500 workflows d'automatisation en production.",
+            problem: "Supporter plus de 250 clients bloquait l'onboarding, l'offboarding, les tickets et le routage des leads à cause de passages de relais manuels entre GoHighLevel, ClickUp, Jotform et Slack (14 jours en moyenne).",
+            built: "J'ai conçu et déployé toute l'infrastructure d'automatisation tout en dirigeant les équipes techniques et call-center qui l'opéraient.",
+            points: [
+              'Livré plus de 500 workflows modulaires sur Make, Zapier et des snapshots GoHighLevel.',
+              "Connecté les APIs OAuth 2.0 à des tables centralisées Supabase et PostgreSQL pour un état fiable.",
+              'Créé des bots IA, des tableaux de bord internes ReTool et des alertes Slack en temps réel.',
+            ],
+            outcome: "Réduction de 64% du délai d'intégration client (de 14 à 5 jours) tout en soutenant de manière fiable plus de 250 environnements clients.",
+            linkLabel: 'CV PDF',
+            caption: '250+ STACKS CLIENTS // 500+ FLUX',
+          },
+          'cbs-consulting': {
+            badge: 'PROJET CLIENT',
+            client: 'Chase B Snow Consulting',
+            year: '2022–AUJ.',
+            metric: 'OPS MULTI-CLIENTS',
+            title: 'Pipelines Ads, CRM & APIs',
+            summary: 'Systèmes sur mesure reliant Facebook Marketing Insights, CRMs, Gravity Forms et Supabase.',
+            problemShort: 'Les clients avaient des rapports publicitaires, formulaires et données CRM dispersés entre outils.',
+            resultShort: 'Reporting et formulaires unifiés dans des pipelines API automatisés plus un outil React pour GHL.',
+            problem: "Les clients avaient besoin de ponts fiables entre WordPress/Gravity Forms, Facebook Ads Insights, ClickUp, Slack et leurs CRMs sans exports CSV manuels fragiles.",
+            built: "J'ai conçu des backends d'automatisation combinant n8n, Zapier, Power Automate et des services Python/JavaScript.",
+            points: [
+              'Connecté Facebook Marketing Insights API, Slack, Google Sheets et les CRMs via OAuth 2.0.',
+              'Centralisé les données opérationnelles clients dans Supabase avec scripts de validation.',
+              'Développé un personnalisateur de thèmes GoHighLevel en React.js pour adapter les dashboards clients.',
+            ],
+            outcome: 'Suppression du reporting manuel répétitif et mise en place de pipelines inter-outils propres et maintenables.',
+            linkLabel: 'GitHub',
+            caption: 'ROUTAGE MULTI-API // OAUTH 2.0',
+          },
+          'landing-gen': {
+            badge: 'LIVRÉ',
+            client: 'pedrouzcategui.com',
+            metric: 'GÉNÉRATION < 60S',
+            title: 'Générateur de Landing Pages',
+            summary: "Génère des pages d'atterrissage éditables en moins d'une minute avec Next.js, OpenAI et Grape.js.",
+            problemShort: "Construire des landing pages de campagne de zéro ralentit les tests d'offres.",
+            resultShort: "Génère des pages complètes en moins de 60 secondes dans un éditeur visuel glisser-déposer.",
+            problem: "Les équipes marketing perdent des heures à monter des mises en page répétitives avant de pouvoir tester leurs messages ou offres.",
+            built: "J'ai créé une app Next.js reliant directement la génération de pages OpenAI à un éditeur visuel par blocs Grape.js.",
+            points: [
+              "Génère des sections structurées à partir d'un bref prompt en moins d'une minute.",
+              'Charge le résultat dans Grape.js pour ajuster visuellement la mise en page et les textes.',
+              'Séparation nette entre génération IA et édition finale HTML/CSS.',
+            ],
+            outcome: "Ramène la création de landing pages de plusieurs heures à moins d'une minute tout en gardant une édition visuelle complète.",
+            linkLabel: 'Page Projet',
+            caption: 'OPENAI -> ÉDITEUR GRAPE.JS (< 60S)',
+          },
+          'web-crawler': {
+            badge: 'LIVRÉ',
+            client: 'Workflow IA n8n',
+            metric: 'ZÉRO SÉLECTEUR CSS',
+            title: 'Crawler & Extracteur Web',
+            summary: 'Explore des pages web en HTTP, extrait du JSON structuré via Claude Sonnet 4.5 et insère dans PostgreSQL.',
+            problemShort: 'Les scrapers classiques cassent dès qu’un site modifie son balisage HTML.',
+            resultShort: 'Extrait du JSON typé proprement dans PostgreSQL sans maintenir de sélecteurs fragiles.',
+            problem: 'Extraire des données structurées de sites externes impose souvent de maintenir des scrapers CSS/XPath fragiles qui échouent silencieusement au moindre changement.',
+            built: "J'ai conçu un workflow n8n combinant le module HTTP natif, l'extraction structurée via Claude Sonnet 4.5 et des upserts PostgreSQL.",
+            points: [
+              'Récupère les URLs cibles proprement en HTTP natif sans couche lourde de scraping.',
+              'Pilote Claude Sonnet 4.5 avec des schémas stricts pour garantir un JSON exploitable.',
+              'Met à jour directement des enregistrements relationnels propres dans PostgreSQL.',
+            ],
+            outcome: 'Extraction web fiable sans sélecteurs qui livre des données structurées directement en SQL.',
+            linkLabel: 'Page Workflow',
+            caption: 'HTTP -> CLAUDE 4.5 -> POSTGRESQL',
+          },
+          'finance-manager': {
+            badge: 'LIVRÉ',
+            client: 'App Full-Stack',
+            metric: 'SPA DOCKERISÉE',
+            title: 'Gestionnaire Financier',
+            summary: 'Application full-stack Laravel + React/Inertia pour suivre transactions, budgets mensuels, rapports et synchro multi-appareils.',
+            problemShort: 'Les particuliers et petites équipes dépassent vite les tableurs désorganisés pour suivre leurs budgets.',
+            resultShort: 'Application full-stack conteneurisée avec synchro temps réel et rapports de dépenses.',
+            problem: 'Le suivi financier personnel ou de petite entreprise devient vite chaotique entre feuilles de calcul et appareils déconnectés.',
+            built: "J'ai développé une application web full-stack associant des APIs Laravel à une SPA React.js + Inertia.js et ShadCN UI.",
+            points: [
+              'Registre catégorisé revenus/dépenses avec tags et graphiques de budget mensuel.',
+              'Rapports financiers et synchronisation temps réel sur plusieurs appareils.',
+              'Déployée en conteneurs Docker avec authentification sécurisée et validation serveur.',
+            ],
+            outcome: 'Application financière full-stack rapide et réactive pensée pour un auto-hébergement propre.',
+            linkLabel: 'Page Projet',
+            caption: 'LARAVEL + REACT + INERTIA + DOCKER',
+          },
+        },
+      };
+
+      const LANG_ORDER = ['en', 'es', 'fr'];
+      function detectInitialLang() {
+        try {
+          const qp = new URLSearchParams(window.location.search).get('lang');
+          if (qp && UI_I18N[qp.toLowerCase()]) return qp.toLowerCase();
+        } catch (_) {}
+        try {
+          const saved = localStorage.getItem('pu_lang');
+          if (saved && UI_I18N[saved]) return saved;
+        } catch (_) {}
+        const langs = (Array.isArray(navigator.languages) && navigator.languages.length)
+          ? navigator.languages
+          : [navigator.language || 'en'];
+        for (const raw of langs) {
+          const code = String(raw || '').toLowerCase().slice(0, 2);
+          if (UI_I18N[code]) return code;
+        }
+        return 'en';
+      }
+
+      let currentLang = detectInitialLang();
+      function t(key) {
+        return (UI_I18N[currentLang] && UI_I18N[currentLang][key] !== undefined)
+          ? UI_I18N[currentLang][key]
+          : UI_I18N.en[key];
+      }
+      function getLocalizedCase(idx) {
+        const base = CASES[(idx + CASES.length) % CASES.length];
+        const ov = CASE_I18N[currentLang] && CASE_I18N[currentLang][base.id];
+        return ov ? Object.assign({}, base, ov) : base;
       }
 
       // ----------------------------------------------------------------------
@@ -1695,16 +2189,24 @@
       }
 
       const workList = document.getElementById('work-list');
-      if (workList) {
-        workList.innerHTML = CASES.map((c, idx) => `
-          <button type="button" role="tab" aria-selected="${idx === 0}" class="work-row ${idx === 0 ? 'is-active' : ''}" data-widx="${idx}">
-            <span class="flex items-center gap-3 min-w-0">
-              <span class="text-[11px] font-extrabold text-[var(--accent-hi)] tabular-nums">0${idx + 1}</span>
-              <span class="font-tech text-sm font-bold uppercase truncate">${c.title}</span>
-            </span>
-            <span class="hidden sm:inline text-[10px] font-bold uppercase opacity-75 shrink-0">${c.badge}</span>
-          </button>
-        `).join('');
+      function renderWorkList() {
+        if (!workList) return;
+        workList.innerHTML = CASES.map((_, idx) => {
+          const c = getLocalizedCase(idx);
+          const on = idx === activeIdx;
+          return `
+            <button type="button" role="tab" aria-selected="${on}" class="work-row ${on ? 'is-active' : ''}" data-widx="${idx}">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="text-[11px] font-extrabold text-[var(--accent-hi)] tabular-nums">0${idx + 1}</span>
+                <span class="font-tech text-sm font-bold uppercase truncate">${c.title}</span>
+              </span>
+              <span class="hidden sm:inline text-[10px] font-bold uppercase opacity-75 shrink-0">${c.badge}</span>
+            </button>
+          `;
+        }).join('');
+        workList.querySelectorAll('.work-row').forEach((r) => {
+          r.addEventListener('click', () => selectWork(Number(r.getAttribute('data-widx')), true));
+        });
       }
 
       let activeIdx = 0;
@@ -1823,7 +2325,7 @@
 
       function selectWork(idx, animate = true) {
         activeIdx = (idx + CASES.length) % CASES.length;
-        const c = CASES[activeIdx];
+        const c = getLocalizedCase(activeIdx);
         document.getElementById('work-counter').textContent = `0${activeIdx + 1} / 0${CASES.length}`;
         document.getElementById('w-badge').textContent = c.badge;
         document.getElementById('w-metric').textContent = c.metric;
@@ -1901,9 +2403,7 @@
         }
       }
 
-      document.querySelectorAll('.work-row').forEach((btn) => {
-        btn.addEventListener('click', () => selectWork(Number(btn.getAttribute('data-widx')), true));
-      });
+      renderWorkList();
       document.getElementById('work-prev')?.addEventListener('click', () => selectWork(activeIdx - 1, true));
       document.getElementById('work-next')?.addEventListener('click', () => selectWork(activeIdx + 1, true));
 
@@ -1921,7 +2421,7 @@
       function populateDrawer(idx, dir = 0) {
         drawerIdx = (idx + CASES.length) % CASES.length;
         selectWork(drawerIdx, false);
-        const c = CASES[drawerIdx];
+        const c = getLocalizedCase(drawerIdx);
         document.getElementById('cd-num').textContent = `0${drawerIdx + 1} / 0${CASES.length}`;
         document.getElementById('cd-client').textContent = c.client;
         document.getElementById('cd-jp').textContent = c.jp;
@@ -2122,34 +2622,34 @@
 
           if (!name || !email || !email.includes('@') || !message) {
             formStatus.style.color = '#FF6B85';
-            formStatus.textContent = 'Please enter your name, a valid email, and a message.';
+            formStatus.textContent = t('formErrInvalid');
             return;
           }
 
           submitBtn.disabled = true;
-          submitLabel.textContent = 'Sending...';
+          submitLabel.textContent = t('btnSending');
           formStatus.style.color = 'var(--accent-hi)';
-          formStatus.textContent = 'Dispatching message...';
+          formStatus.textContent = t('formDispatch');
 
           try {
             if (FORM_WEBHOOK_URL) {
               await fetch(FORM_WEBHOOK_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name, email, message, source: 'pedrouzcategui.com' }),
+                body: JSON.stringify({ name, email, message, lang: currentLang, source: 'pedrouzcategui.com' }),
               });
             } else {
               await new Promise((r) => setTimeout(r, 420));
             }
             formStatus.style.color = '#34D399';
-            formStatus.textContent = `Sent — thanks ${name}. I'll reply to ${email} directly.`;
+            formStatus.textContent = t('formSent')(name, email);
             form.reset();
           } catch (_) {
             formStatus.style.color = '#FF6B85';
-            formStatus.textContent = 'Could not send right now — please email pedro@pedrouzcategui.com directly.';
+            formStatus.textContent = t('formFail');
           } finally {
             submitBtn.disabled = false;
-            submitLabel.textContent = 'Send Message';
+            submitLabel.textContent = t('btnSend');
           }
         });
       }
@@ -2173,14 +2673,14 @@
             try { ok = document.execCommand('copy'); } catch (_) {}
             document.body.removeChild(ta);
           }
-          copyLabel.textContent = ok ? 'Copied' : 'Copied';
+          copyLabel.textContent = t('btnCopied');
           copyClip?.classList.add('hidden');
           copyCheck?.classList.remove('hidden');
           copyBtn.style.borderColor = '#34D399';
           copyBtn.style.color = '#34D399';
           clearTimeout(timer);
           timer = setTimeout(() => {
-            copyLabel.textContent = 'Copy';
+            copyLabel.textContent = t('btnCopy');
             copyClip?.classList.remove('hidden');
             copyCheck?.classList.add('hidden');
             copyBtn.style.borderColor = '';
@@ -2254,6 +2754,67 @@
         if (e.key === 'ArrowRight') drawerBackdrop.classList.contains('is-open') ? populateDrawer(drawerIdx + 1, 1) : selectWork(activeIdx + 1, true);
         if (e.key === 'ArrowLeft') drawerBackdrop.classList.contains('is-open') ? populateDrawer(drawerIdx - 1, -1) : selectWork(activeIdx - 1, true);
       });
+      // ----------------------------------------------------------------------
+      // 7. LANGUAGE SWITCHER BINDING & INITIAL AUTO-DETECTED RENDER
+      // ----------------------------------------------------------------------
+      function applyLang(lang, persist = true) {
+        if (!UI_I18N[lang]) lang = 'en';
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.title = t('pageTitle');
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', t('metaDesc'));
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          const val = t(key);
+          if (typeof val === 'string') {
+            el.textContent = val;
+            if (el.hasAttribute('data-glitch-text')) {
+              el.setAttribute('data-glitch-text', val);
+            }
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const val = t(el.getAttribute('data-i18n-placeholder'));
+          if (typeof val === 'string') el.setAttribute('placeholder', val);
+        });
+
+        document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+          const on = btn.getAttribute('data-lang-btn') === lang;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-pressed', String(on));
+        });
+
+        const mobileCycle = document.getElementById('mobile-lang-cycle');
+        if (mobileCycle) mobileCycle.textContent = lang.toUpperCase();
+
+        renderWorkList();
+        selectWork(activeIdx, false);
+        if (drawerBackdrop && drawerBackdrop.classList.contains('is-open')) {
+          populateDrawer(drawerIdx, 0);
+        }
+
+        if (persist) {
+          try { localStorage.setItem('pu_lang', lang); } catch (_) {}
+        }
+      }
+
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyLang(btn.getAttribute('data-lang-btn'), true);
+          setNav(false);
+        });
+      });
+
+      document.getElementById('mobile-lang-cycle')?.addEventListener('click', () => {
+        const next = LANG_ORDER[(LANG_ORDER.indexOf(currentLang) + 1) % LANG_ORDER.length];
+        applyLang(next, true);
+      });
+
+      // Render immediately using detected browser preference (or saved choice)
+      applyLang(currentLang, false);
     });
   </script>
 </body>
