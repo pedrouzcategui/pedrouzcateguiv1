@@ -807,11 +807,11 @@
         </div>
       </div>
 
-      <!-- Optical Lens Stage -->
-      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+      <!-- Case Study Stage -->
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
 
-        <!-- Left 5 Cols: Active Project + Selector Index -->
-        <div class="lg:col-span-5 flex flex-col gap-6">
+        <!-- Left 6 Cols: Active Project + Selector Index -->
+        <div class="lg:col-span-6 flex flex-col gap-6">
           <div id="work-active-copy" class="reveal-item work-reveal">
             <div id="w-meta-row" class="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase">
               <span id="w-badge" class="border border-[var(--accent)]/65 bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] text-[var(--accent-hi)]">INTERNAL TOOL</span>
@@ -841,44 +841,30 @@
           <div id="work-list" class="border-t border-[var(--line-dim)]" role="tablist" aria-label="Select project"></div>
         </div>
 
-        <!-- Right 7 Cols: Calibrated Optical Telemetry Lens + Snapshot Card -->
-        <div class="lg:col-span-7 grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center">
-
-          <!-- Circular Calibrated Lens (72 vernier ticks + 6 cumulative bezel arcs) -->
-          <div id="work-lens-wrap" class="reveal-item md:col-span-7 flex flex-col items-center justify-center">
-            <div class="relative w-full max-w-[350px] aspect-square flex items-center justify-center">
-              <svg class="absolute inset-0 h-full w-full" viewBox="0 0 360 360" aria-hidden="true">
-                <circle cx="180" cy="180" r="172" fill="var(--bg-chassis)" stroke="var(--line-mid)" stroke-width="1.5" />
-                <g id="bezel-arcs"></g>
-                <g id="vernier-ring" transform-origin="180 180"></g>
-                <circle cx="180" cy="180" r="134" fill="var(--bg-void)" stroke="var(--line-mid)" stroke-width="1.5" />
-                <path d="M 88 88 A 128 128 0 0 1 242 64" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5" stroke-linecap="round" />
-              </svg>
-              <div id="lens-stage-box" class="relative z-10 h-[232px] w-[232px] rounded-full overflow-hidden flex items-center justify-center p-4"></div>
-            </div>
-            <div id="lens-caption" class="mt-3 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--ink-dim)] text-center"></div>
-          </div>
-
-          <!-- Compact Snapshot Dossier Card -->
-          <div id="work-snapshot-card" class="reveal-item md:col-span-5 tech-frame p-5 space-y-4">
-            <div class="border-b border-[var(--line-dim)] pb-2.5 flex items-center justify-between text-[10px] font-bold uppercase text-[var(--ink-dim)]">
+        <!-- Right 6 Cols: Clean Project Snapshot Dossier (No Decorative Widgets) -->
+        <div class="lg:col-span-6">
+          <div id="work-snapshot-card" class="reveal-item tech-frame p-6 sm:p-7 space-y-5">
+            <div class="border-b border-[var(--line-dim)] pb-3 flex items-center justify-between text-[11px] font-bold uppercase text-[var(--ink-dim)]">
               <span id="w-client-label" class="text-[var(--accent-hi)]">ACTIVE BUILD</span>
-              <span id="w-year">2026</span>
+              <span id="w-year" class="tabular-nums">2026</span>
             </div>
             <div>
-              <div data-i18n="lblProblem" class="text-[10px] font-bold uppercase text-[var(--ink-dim)]">PROBLEM</div>
-              <p id="w-prob-short" class="prose-copy mt-1 text-xs"></p>
+              <div data-i18n="lblProblem" class="text-[10px] font-bold uppercase tracking-wider text-[var(--ink-dim)]">PROBLEM</div>
+              <p id="w-prob-short" class="prose-copy mt-1.5 text-sm"></p>
             </div>
             <div>
-              <div data-i18n="lblOutcome" class="text-[10px] font-bold uppercase text-[var(--ink-dim)]">OUTCOME</div>
-              <p id="w-res-short" class="prose-copy mt-1 text-xs text-[var(--ink-hi)]"></p>
+              <div data-i18n="drawerBuilt" class="text-[10px] font-bold uppercase tracking-wider text-[var(--cyan)]">WHAT I BUILT</div>
+              <ul id="w-points-short" class="mt-2 space-y-2 text-xs sm:text-[13px] text-[var(--ink-body)]"></ul>
             </div>
-            <button id="open-case-btn-2" type="button" class="w-full inline-flex items-center justify-center gap-2 border border-[var(--line-mid)] bg-[var(--bg-void)] py-2.5 text-[11px] font-bold uppercase tracking-wider text-[var(--accent-hi)] hover:border-[var(--accent)] cursor-pointer transition-colors">
+            <div>
+              <div data-i18n="lblOutcome" class="text-[10px] font-bold uppercase tracking-wider text-[var(--ink-dim)]">OUTCOME</div>
+              <p id="w-res-short" class="prose-copy mt-1.5 text-sm text-[var(--ink-hi)]"></p>
+            </div>
+            <button id="open-case-btn-2" type="button" class="w-full inline-flex items-center justify-center gap-2 border border-[var(--line-mid)] bg-[var(--bg-void)] py-3 text-[11px] font-bold uppercase tracking-wider text-[var(--accent-hi)] hover:border-[var(--accent)] cursor-pointer transition-colors">
               <span data-i18n="fullCaseStudy">Full Case Study</span>
               <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
           </div>
-
         </div>
       </div>
       </div>
@@ -2148,46 +2134,6 @@
         },
       ];
 
-      // Build Optical Dial (6 arcs + 72 vernier ticks)
-      const bezelArcs = document.getElementById('bezel-arcs');
-      const vernierRing = document.getElementById('vernier-ring');
-
-      function polar(cx, cy, r, deg) {
-        const rad = (deg - 90) * Math.PI / 180;
-        return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
-      }
-      function arcD(cx, cy, r, sDeg, eDeg) {
-        const s = polar(cx, cy, r, sDeg), e = polar(cx, cy, r, eDeg);
-        return `M ${s.x.toFixed(2)} ${s.y.toFixed(2)} A ${r} ${r} 0 0 1 ${e.x.toFixed(2)} ${e.y.toFixed(2)}`;
-      }
-
-      if (bezelArcs) {
-        const step = 360 / CASES.length;
-        for (let i = 0; i < CASES.length; i++) {
-          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          path.setAttribute('d', arcD(180, 180, 172, i * step + 5, (i + 1) * step - 5));
-          path.setAttribute('fill', 'none');
-          path.setAttribute('stroke-width', '4');
-          path.setAttribute('stroke-linecap', 'round');
-          path.setAttribute('id', `arc-seg-${i}`);
-          bezelArcs.appendChild(path);
-        }
-      }
-
-      if (vernierRing) {
-        for (let i = 0; i < 72; i++) {
-          const major = i % 6 === 0;
-          const p1 = polar(180, 180, major ? 148 : 154, i * 5);
-          const p2 = polar(180, 180, 162, i * 5);
-          const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-          ln.setAttribute('x1', p1.x.toFixed(1)); ln.setAttribute('y1', p1.y.toFixed(1));
-          ln.setAttribute('x2', p2.x.toFixed(1)); ln.setAttribute('y2', p2.y.toFixed(1));
-          ln.setAttribute('stroke', major ? 'var(--accent)' : 'var(--line-mid)');
-          ln.setAttribute('stroke-width', major ? '1.5' : '1');
-          vernierRing.appendChild(ln);
-        }
-      }
-
       const workList = document.getElementById('work-list');
       function renderWorkList() {
         if (!workList) return;
@@ -2210,118 +2156,6 @@
       }
 
       let activeIdx = 0;
-      let dialDeg = 0;
-      let lensAnims = [];
-
-      function clearLens() {
-        lensAnims.forEach((anim) => { if (anim && typeof anim.pause === 'function') anim.pause(); });
-        lensAnims = [];
-      }
-
-      function trackLens(anim) {
-        if (anim) lensAnims.push(anim);
-      }
-
-      function renderLensViz(viz) {
-        clearLens();
-        const box = document.getElementById('lens-stage-box');
-        if (!box) return;
-
-        if (viz === 'lagann-dom') {
-          // Lagann: Autonomous browser agent cursor executing across DOM cells
-          box.innerHTML = `
-            <div class="relative w-[176px] h-[136px] border border-[var(--accent)]/60 bg-[var(--bg-void)] p-2.5 flex flex-col justify-between">
-              <div class="flex items-center justify-between border-b border-[var(--line-dim)] pb-1.5 text-[8px] font-bold text-[var(--ink-dim)]">
-                <span class="text-[var(--accent-hi)]">LAGANN // DOM</span>
-                <span class="text-[#34D399]">AUTO</span>
-              </div>
-              <div class="grid grid-cols-3 gap-1.5 my-2">
-                <div class="lg-node h-7 border border-[var(--line-mid)] bg-[var(--bg-panel)] flex items-center justify-center text-[8px] text-[var(--ink-body)]">NAV</div>
-                <div class="lg-node h-7 border border-[var(--line-mid)] bg-[var(--bg-panel)] flex items-center justify-center text-[8px] text-[var(--ink-body)]">FILL</div>
-                <div class="lg-node h-7 border border-[var(--line-mid)] bg-[var(--bg-panel)] flex items-center justify-center text-[8px] text-[var(--ink-body)]">CLICK</div>
-                <div class="lg-node h-7 border border-[var(--line-mid)] bg-[var(--bg-panel)] flex items-center justify-center text-[8px] text-[var(--ink-body)]">PARSE</div>
-                <div class="lg-node h-7 border border-[var(--line-mid)] bg-[var(--bg-panel)] flex items-center justify-center text-[8px] text-[var(--ink-body)]">EVAL</div>
-                <div class="lg-node h-7 border border-[#34D399]/60 bg-[#34D399]/10 flex items-center justify-center text-[8px] font-bold text-[#34D399]">PASS</div>
-              </div>
-              <div class="h-1.5 w-full bg-[var(--bg-void)] overflow-hidden">
-                <div class="lg-bar h-full w-1/3 bg-[var(--accent-hi)]"></div>
-              </div>
-            </div>`;
-          if (A && !prefersReduced) {
-            const hiCol = getComputedStyle(root).getPropertyValue('--accent-hi').trim() || '#FF6B85';
-            trackLens(A.animate('.lg-node', {
-              borderColor: ['rgba(186,156,166,0.32)', hiCol, '#34D399', 'rgba(186,156,166,0.32)'],
-              scale: [1, 1.08, 1],
-              duration: 900,
-              delay: A.stagger(160),
-              loop: true,
-              ease: 'inOutQuad',
-            }));
-            trackLens(A.animate('.lg-bar', { translateX: ['0%', '200%'], duration: 1200, alternate: true, loop: true, ease: 'inOutSine' }));
-          }
-        } else if (viz === 'ghost-wave') {
-          box.innerHTML = `
-            <div class="w-[172px] h-[122px] border border-[var(--accent)]/60 relative flex items-center justify-between px-3">
-              ${Array.from({ length: 8 }).map(() => `
-                <div class="relative flex flex-col items-center justify-center h-full">
-                  <span class="lw-g2 absolute h-3 w-3 rounded-full border border-[var(--accent)]/25"></span>
-                  <span class="lw-g1 absolute h-3 w-3 rounded-full border border-[var(--accent)]/50"></span>
-                  <span class="lw-d relative h-3 w-3 rounded-full bg-[var(--accent-hi)] shadow-[0_0_8px_var(--accent-hi)]"></span>
-                </div>
-              `).join('')}
-            </div>`;
-          if (A && !prefersReduced) {
-            trackLens(A.animate('.lw-d', { translateY: [-38, 38], duration: 920, delay: A.stagger(85), alternate: true, loop: true, ease: 'inOutSine' }));
-            trackLens(A.animate('.lw-g1', { translateY: [-38, 38], duration: 920, delay: A.stagger(85, { start: 90 }), alternate: true, loop: true, ease: 'inOutSine' }));
-            trackLens(A.animate('.lw-g2', { translateY: [-38, 38], duration: 920, delay: A.stagger(85, { start: 180 }), alternate: true, loop: true, ease: 'inOutSine' }));
-          }
-        } else if (viz === 'orbit-paths') {
-          box.innerHTML = `
-            <svg viewBox="0 0 210 210" class="w-full h-full">
-              <circle cx="105" cy="105" r="82" fill="none" stroke="rgba(147,167,192,0.18)" stroke-dasharray="3 5"/>
-              <path class="lo-p" d="M 28 105 Q 66 28 105 105 T 182 105" fill="none" stroke="var(--accent-hi)" stroke-width="2.2"/>
-              <path class="lo-p" d="M 105 28 Q 182 66 105 105 T 105 182" fill="none" stroke="#34D399" stroke-width="2"/>
-              <circle cx="105" cy="105" r="6" fill="var(--accent)"/>
-            </svg>`;
-          if (A && !prefersReduced) {
-            try {
-              const dr = A.svg.createDrawable('.lo-p');
-              trackLens(A.animate(dr, { draw: ['0 0', '0 1', '1 1'], duration: 1700, delay: A.stagger(220), loop: true, ease: 'inOutQuad' }));
-            } catch (_) {}
-          }
-        } else if (viz === 'spring-blocks') {
-          box.innerHTML = `
-            <div class="w-[172px] space-y-2">
-              <div class="ls-b h-6 border border-[var(--accent-hi)] bg-[var(--accent-soft)] flex items-center px-2 text-[9px] font-bold text-[var(--accent-hi)]">HERO</div>
-              <div class="grid grid-cols-2 gap-2">
-                <div class="ls-b h-12 border border-[var(--line-mid)] bg-[var(--bg-panel)] p-1.5 text-[9px] text-[var(--ink-body)]">COPY</div>
-                <div class="ls-b h-12 border border-[var(--accent)]/60 bg-[var(--bg-panel)] p-1.5 text-[9px] text-[#34D399]">BLOCKS</div>
-              </div>
-              <div class="ls-b h-6 border border-[#34D399]/60 bg-[#34D399]/10 flex items-center justify-between px-2 text-[9px] font-bold text-[#34D399]"><span>READY</span><span>&lt;60s</span></div>
-            </div>`;
-          if (A && !prefersReduced) {
-            trackLens(A.animate('.ls-b', { translateX: [-10, 0], scale: [0.95, 1], duration: 500, delay: A.stagger(80), alternate: true, loop: true, loopDelay: 850, ease: 'outExpo' }));
-          }
-        } else if (viz === 'swarm-grid') {
-          box.innerHTML = `
-            <div class="grid grid-cols-3 gap-2 w-[164px] h-[164px]">
-              ${Array.from({ length: 9 }).map((_, i) => `<div class="lg-c ${i % 2 === 1 ? 'hatched-cell' : ''} border border-[var(--accent)]/65 bg-[var(--bg-panel)] flex items-center justify-center text-[9px] font-bold text-[var(--accent-hi)]">JSON</div>`).join('')}
-            </div>`;
-          if (A && !prefersReduced) {
-            trackLens(A.animate('.lg-c', { scale: [0.85, 1.07, 0.94], duration: 1050, delay: A.stagger(95, { grid: [3, 3], from: 'center' }), loop: true, ease: 'inOutQuad' }));
-          }
-        } else {
-          box.innerHTML = `
-            <svg viewBox="0 0 210 210" class="w-full h-full">
-              <circle class="lr-r" cx="105" cy="105" r="74" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="84 34"/>
-              <circle class="lr-r" cx="105" cy="105" r="50" fill="none" stroke="#34D399" stroke-width="2.2" stroke-dasharray="56 26"/>
-              <circle class="lr-r" cx="105" cy="105" r="28" fill="none" stroke="#EEF5FC" stroke-width="2" stroke-dasharray="30 18"/>
-            </svg>`;
-          if (A && !prefersReduced) {
-            trackLens(A.animate('.lr-r', { rotate: [0, 360], duration: 4000, delay: A.stagger(180), loop: true, ease: 'linear' }));
-          }
-        }
-      }
 
       function selectWork(idx, animate = true) {
         activeIdx = (idx + CASES.length) % CASES.length;
@@ -2343,7 +2177,13 @@
         document.getElementById('w-res-short').textContent = c.resultShort;
         document.getElementById('w-ext-link').href = c.link;
         document.getElementById('w-ext-label').textContent = c.linkLabel;
-        document.getElementById('lens-caption').textContent = c.caption;
+
+        const wPts = document.getElementById('w-points-short');
+        if (wPts) {
+          wPts.innerHTML = c.points
+            .map((pt) => `<li class="flex items-start gap-2"><span class="text-[var(--cyan)] font-mono" aria-hidden="true">›</span><span class="prose-copy leading-relaxed">${pt}</span></li>`)
+            .join('');
+        }
 
         document.getElementById('w-stack').innerHTML = c.stack
           .map((t) => `<span class="border border-[var(--line-mid)] bg-[var(--bg-chassis)] px-2 py-0.5 text-[10px] font-bold uppercase text-[var(--ink-body)]">${t}</span>`)
@@ -2355,29 +2195,7 @@
           r.setAttribute('aria-selected', String(on));
         });
 
-        for (let i = 0; i < CASES.length; i++) {
-          const seg = document.getElementById(`arc-seg-${i}`);
-          if (seg) seg.setAttribute('stroke', i <= activeIdx ? (i === activeIdx ? 'var(--accent-hi)' : 'var(--accent)') : 'rgba(147,167,192,0.18)');
-        }
-
-        renderLensViz(c.viz);
-
         if (animate && A && !prefersReduced) {
-          if (vernierRing) {
-            dialDeg += 60;
-            A.animate(vernierRing, { rotate: dialDeg, duration: 500, ease: 'outExpo' });
-          }
-          // Optical camera-shutter iris transition on the telemetry lens
-          const lensBox = document.getElementById('lens-stage-box');
-          if (lensBox) {
-            A.animate(lensBox, {
-              scale: [0.82, 1],
-              rotate: [-8, 0],
-              opacity: [0.18, 1],
-              duration: 360,
-              ease: 'outExpo',
-            });
-          }
           // Crisp staggered slide-in on active project copy & stack tags
           A.animate(['#w-meta-row', '#w-summary', '#w-stack'], {
             translateX: [-12, 0],
@@ -2393,11 +2211,11 @@
             void snapCard.offsetWidth;
             snapCard.classList.add('scan-flash');
           }
-          A.animate(['#w-prob-short', '#w-res-short'], {
+          A.animate(['#w-prob-short', '#w-points-short', '#w-res-short'], {
             translateY: [8, 0],
             opacity: [0.15, 1],
             duration: 280,
-            delay: A.stagger(55),
+            delay: A.stagger(50),
             ease: 'outExpo',
           });
         }
@@ -2535,14 +2353,6 @@
             opacity: [0, 1],
             duration: 420,
             delay: A.stagger(55, { start: 120 }),
-            ease: 'outExpo',
-          });
-          A.animate('#work-lens-wrap', {
-            scale: [0.88, 1],
-            rotate: [-12, 0],
-            opacity: [0, 1],
-            duration: 680,
-            delay: 140,
             ease: 'outExpo',
           });
           A.animate('#work-snapshot-card', {
